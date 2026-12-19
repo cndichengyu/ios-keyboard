@@ -586,20 +586,7 @@
     if (e.key === 'ArrowRight') openLb(lbIndex + 1);
   });
 
-  // 8. SHA-256 Copy Button
-  const copySha = document.getElementById('copySha');
-  const shaCode = document.getElementById('shaCode');
-  copySha?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(shaCode.textContent.trim());
-      copySha.textContent = '✓ 已复制';
-      setTimeout(() => (copySha.textContent = '复制'), 1800);
-    } catch (_) {
-      copySha.textContent = '已选中';
-    }
-  });
-
-  // 9. Coffee Pay Switcher (WeChat / Alipay)
+  // 8. Coffee Pay Switcher (WeChat / Alipay)
   const payTabs = document.querySelectorAll('.pay-tab');
   const qrStage = document.getElementById('qrStage');
   const qrImg = document.getElementById('qrImg');

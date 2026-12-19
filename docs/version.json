@@ -1,0 +1,11 @@
+{
+  "versionCode": 4,
+  "versionName": "1.3.0",
+  "title": "iOS 键盘 v1.3.0 — 修复顶部模糊虚影栏 & 新增软件内检测更新",
+  "changelog": "• 修复 Android 12+ 跨窗背景模糊在键盘上方产生透明虚影横栏的问题，彻底还原干净贴合的 34dp 液态玻璃顶部弧线\n• 新增软件内「检查软件更新」功能：支持打开设置自动/手动检测最新版、查看更新日志、软件内进度条下载、SHA-256 校验与一键拉起系统安装\n• 内置 42.8 万超大离线中文词库与 2.1 万英文词典，输入法核心持续 100% 本机离线运行",
+  "apkUrl": "https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.3.0-release.apk",
+  "apkSizeBytes": 46345032,
+  "sha256": "e0f79722d799cef370418df28683c5b39db767675f5f7862fc595d0d831e8bbc",
+  "releasePageUrl": "https://github.com/cndichengyu/ios-keyboard/releases/tag/v1.3.0",
+  "publishedAt": "2026-12-19"
+}

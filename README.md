@@ -5,7 +5,7 @@
 # iOS 键盘 · iOS Keyboard for Android
 
 给安卓的苹果原生输入法体验  
-**iOS 26 液态玻璃 · 经典 iOS 18 · 13.6 万离线词库 · 九宫格与全拼 · 零联网权限**
+**iOS 26 液态玻璃 · 经典 iOS 18 · 42.8 万离线词库 · 连续调高与进阶设置 · 零联网权限**
 
 [![Website](https://img.shields.io/badge/Website-访问官网体验-007AFF?style=flat-square)](https://cndichengyu.github.io/ios-keyboard/)
 [![Release](https://img.shields.io/github/v/release/cndichengyu/ios-keyboard?label=Download%20APK&color=34C759&style=flat-square)](https://github.com/cndichengyu/ios-keyboard/releases/latest)
@@ -13,7 +13,7 @@
 [![Privacy](https://img.shields.io/badge/Network-0%20联网权限-5856D6?style=flat-square)](#隐私与离线说明)
 [![Distribution](https://img.shields.io/badge/Distribution-免费闭源发布-FF9500?style=flat-square)](#版权与发布说明)
 
-**[🌐 访问官方主页（含网页键盘试玩）](https://cndichengyu.github.io/ios-keyboard/)** · **[⬇️ 直接下载最新 APK (v1.1.0)](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.1.0-release.apk)** · **[☕ 请开发者喝杯咖啡](#请开发者喝杯咖啡吧)**
+**[🌐 访问官方主页（含网页键盘试玩）](https://cndichengyu.github.io/ios-keyboard/)** · **[⬇️ 直接下载最新 APK (v1.2.0)](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.2.0-release.apk)** · **[☕ 请开发者喝杯咖啡](#请开发者喝杯咖啡吧)**
 
 </div>
 
@@ -24,7 +24,7 @@
 ## 简介
 
 **iOS 键盘** 是一款专为 Android 平台打造的苹果风格原生输入法。  
-1:1 复刻 **iOS 26 液态玻璃（Liquid Glass）** 与 **经典 iOS 18** 两套视觉语言，内置 **13.6 万条离线中文词库 + 2.1 万条英文词典**，不申请任何网络权限，兼顾苹果原生打字手感、流畅手势与绝对的本地隐私安全。
+1:1 复刻 **iOS 26 液态玻璃（Liquid Glass）** 与 **经典 iOS 18** 两套视觉语言，内置 **42.8 万条离线中文词库 + 2.1 万条英文词典**，不申请任何网络权限，兼顾苹果原生打字手感、自由高度与进阶调校、流畅手势与绝对的本地隐私安全。
 
 > **说明**：本项目为**永久免费、无广告的闭源发布**，本仓库仅公开使用介绍（README）、官方网站与已签名打包好的正式版 APK 安装包，不开放源代码。
 
@@ -34,11 +34,11 @@
 
 前往 [**Releases 最新版本**](https://github.com/cndichengyu/ios-keyboard/releases/latest) 或直接点击下载：
 
-- **安装包**：[`iOS-Keyboard-v1.1.0-release.apk`](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.1.0-release.apk)（约 `33 MB`）
+- **安装包**：[`iOS-Keyboard-v1.2.0-release.apk`](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.2.0-release.apk)（约 `44 MB`）
 - **系统要求**：Android 8.0（API 26）及以上（Android 12+ 开启原生硬件跨窗口模糊，Android 13+ 开启原生 AGSL 光学折射着色器）
 - **SHA-256 校验**：
   ```text
-  fe007e094b24c2d360d4089caac6e4d6186fbe5c7ff372c30d542fc1c0c98b0c
+  545bab45c720f07972b3bccc0fbbbad52b2ecfbcff299d8cb7a10abd26c3828e
   ```
 
 ### 快速开启步骤
@@ -82,9 +82,13 @@
 - **双视觉风格一键切换**
   - **iOS 26 液态玻璃**：34dp 冰银磨砂大圆角玻璃托盘、四行统一亮白 10dp 方键、Android 12+ 硬件跨窗口模糊、Android 13+ AGSL 实时折射弹出镜 / 悬浮菜单 / 液态玻璃设置开关。
   - **经典 iOS 18**：经典银灰功能键层次与苹果连体水滴按键预览气泡。
-- **纯本地 13.6 万离线输入引擎 & 智能错拼纠错（v1.1.0 升级）**
-  - 内存映射（`mmap`）秒开不卡顿，支持 Viterbi 整句连拼、首字母简拼、11 组模糊拼音、**三层拼音错拼纠错**（自动纠正邻键误触如 `jinyian→今天`、`wosho→我是`、`nihap→你好`，字母换位如 `jintain→今天`、`xihaun→喜欢`、`pignguo→苹果` 与漏敲/误双击）以及 **9,700 组自然口语联想词库**与本地 SQLite 动态词频学习。
+- **纯本地 42.8 万超大离线词库 & 智能错拼纠错（v1.2.0 大扩容）**
+  - 词库扩容 3.14 倍至 **428,544 条离线中文词条**（`350,465` 拼音索引、`85,062` 简拼索引、`18,000` 组自然口语联想 + `21,292` 英文词典），覆盖成语、古诗词、地名、科技/专业词汇与日常高频表达，内存映射（`mmap`）秒开不卡顿。
+  - 支持 Viterbi 整句连拼、首字母简拼、11 组模糊拼音、**三层拼音错拼纠错**（邻键误触、相邻换位、漏敲/误双击自动修复）与本地 SQLite 动态词频学习。
   - 完整支持 **简体拼音 26 键**、**简体拼音九宫格 T9**（含左侧标点/音节筛选竖栏、计算器数字盘、分类符号表）、**English (US)** 三栏预测与拼写纠错。
+- **实时连续调高 & 全套进阶设置（v1.2.0 新增）**
+  - 新增苹果 iOS 26 液态玻璃连续滑块：支持在展开键盘时**边拖动边实时预览** **键盘高度（76%–136%）**、**底部抬高间距（0–48dp）**、**键帽字符大小（85%–125%）**、**长按触发延时（200–500ms）**、**按键音量**与**震动强度**。
+  - 全面扩充进阶选项：候选栏三档字号、智能错拼纠错开关、上屏词语联想开关、空格触控板开关与三档灵敏度、退格左滑清屏开关、英文选词自动空格、回车键直出拼音/上屏首选切换、默认语音听写语言及一键恢复全部默认设置。
 - **内嵌语音听写 & 隐藏桌面图标（v1.1.0 新增）**
   - 底部右下角集成 **苹果 SF 风格麦克风与收起键盘图标**（iOS 26 液态玻璃与经典 iOS 18 均完整保留），点击麦克风呼出 **60fps 实时声波语音听写面板**（支持普通话 / English 一键切换、实时流式上屏与精简 ROM 系统语音回退）。
   - 设置页新增 **「隐藏桌面图标」** 开关（隐藏后仍可随时通过长按键盘地球仪 🌐 →「键盘设置…」或系统输入法设置重新进入）。

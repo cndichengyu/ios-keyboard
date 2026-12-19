@@ -13,7 +13,7 @@
 [![Privacy](https://img.shields.io/badge/Network-0%20联网权限-5856D6?style=flat-square)](#隐私与离线说明)
 [![Distribution](https://img.shields.io/badge/Distribution-免费闭源发布-FF9500?style=flat-square)](#版权与发布说明)
 
-**[🌐 访问官方主页（含网页键盘试玩）](https://cndichengyu.github.io/ios-keyboard/)** · **[⬇️ 直接下载最新 APK (v1.0.0)](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.0.0-release.apk)** · **[☕ 请开发者喝杯咖啡](#请开发者喝杯咖啡吧)**
+**[🌐 访问官方主页（含网页键盘试玩）](https://cndichengyu.github.io/ios-keyboard/)** · **[⬇️ 直接下载最新 APK (v1.1.0)](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.1.0-release.apk)** · **[☕ 请开发者喝杯咖啡](#请开发者喝杯咖啡吧)**
 
 </div>
 
@@ -34,11 +34,11 @@
 
 前往 [**Releases 最新版本**](https://github.com/cndichengyu/ios-keyboard/releases/latest) 或直接点击下载：
 
-- **安装包**：[`iOS-Keyboard-v1.0.0-release.apk`](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.0.0-release.apk)（约 `33 MB`）
+- **安装包**：[`iOS-Keyboard-v1.1.0-release.apk`](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.1.0-release.apk)（约 `33 MB`）
 - **系统要求**：Android 8.0（API 26）及以上（Android 12+ 开启原生硬件跨窗口模糊，Android 13+ 开启原生 AGSL 光学折射着色器）
 - **SHA-256 校验**：
   ```text
-  1e32305a11fbbbd9220bd35a989565b570b09662dcd3239e88cf5949e140df34
+  fe007e094b24c2d360d4089caac6e4d6186fbe5c7ff372c30d542fc1c0c98b0c
   ```
 
 ### 快速开启步骤
@@ -61,11 +61,11 @@
 | :---: | :---: | :---: | :---: |
 | <img src="docs/images/kb-pinyin9.png" width="210" alt="简体拼音九宫格 T9" /> | <img src="docs/images/kb-english.png" width="210" alt="英文三栏预测" /> | <img src="docs/images/kb-emoji.png" width="210" alt="高清渐变表情面板" /> | <img src="docs/images/kb-classic18.png" width="210" alt="经典 iOS 18 风格" /> |
 
-### 设置页与 AGSL 液态玻璃开关
+### 设置页、语音听写与 AGSL 液态玻璃开关
 
-| 极简苹果风设置页 | AGSL 液态玻璃开关飞行态实拍 |
-| :---: | :---: |
-| <img src="docs/images/settings-home.png" width="220" alt="极简苹果风设置页" /> | <img src="docs/images/switch-glass.png" width="380" alt="AGSL 液态玻璃开关飞行态特写" /> |
+| 液态玻璃内嵌语音听写 | 极简苹果风设置页 | AGSL 液态玻璃开关飞行态实拍 |
+| :---: | :---: | :---: |
+| <img src="docs/images/kb-voice.png" width="210" alt="液态玻璃内嵌语音听写面板" /> | <img src="docs/images/settings-home.png" width="210" alt="极简苹果风设置页" /> | <img src="docs/images/switch-glass.png" width="320" alt="AGSL 液态玻璃开关飞行态特写" /> |
 
 ### 深色模式
 
@@ -82,16 +82,14 @@
 - **双视觉风格一键切换**
   - **iOS 26 液态玻璃**：34dp 冰银磨砂大圆角玻璃托盘、四行统一亮白 10dp 方键、Android 12+ 硬件跨窗口模糊、Android 13+ AGSL 实时折射弹出镜 / 悬浮菜单 / 液态玻璃设置开关。
   - **经典 iOS 18**：经典银灰功能键层次与苹果连体水滴按键预览气泡。
-- **纯本地 13.6 万离线输入引擎**
-  - 内存映射（`mmap`）秒开不卡顿，支持 Viterbi 整句连拼、首字母简拼、11 组模糊拼音（`z/zh`、`c/ch`、`s/sh`、`n/l`、`f/h`、`r/l`、`an/ang`、`en/eng`、`in/ing`、`ian/iang`、`uan/uang`）、上屏词频联想与本地 SQLite 动态词频学习。
+- **纯本地 13.6 万离线输入引擎 & 智能错拼纠错（v1.1.0 升级）**
+  - 内存映射（`mmap`）秒开不卡顿，支持 Viterbi 整句连拼、首字母简拼、11 组模糊拼音、**三层拼音错拼纠错**（自动纠正邻键误触如 `jinyian→今天`、`wosho→我是`、`nihap→你好`，字母换位如 `jintain→今天`、`xihaun→喜欢`、`pignguo→苹果` 与漏敲/误双击）以及 **9,700 组自然口语联想词库**与本地 SQLite 动态词频学习。
   - 完整支持 **简体拼音 26 键**、**简体拼音九宫格 T9**（含左侧标点/音节筛选竖栏、计算器数字盘、分类符号表）、**English (US)** 三栏预测与拼写纠错。
-- **经典苹果手感与快捷手势**
-  - **长按空格（0.3s）**：键面字符渐隐进入全键盘触控板模式，上下左右逐字精准微调光标。
-  - **长按地球仪 🌐**：弹出折射玻璃悬浮菜单，快速切换布局与 **左 / 右手单手键盘**。
-  - **退格键左滑**：快速清空当前拼音输入；长按自动加速连续删除。
-  - **长按字符 / 标点**：滑选元音音调、`.com` / `.cn` 与多种货币符号变体。
-  - **苹果三音色按键音 & 触感**：独立区分字母键清脆 Tock、退格键低沉闷响与功能键短促机械音，支持音量与震动强度分档调节。
-  - **智能输入习惯**：双击空格出句号、英文自动大写、智能成对中文弯引号、中英文混排自动空格、iOS 风格 **文本替换**。
+- **内嵌语音听写 & 隐藏桌面图标（v1.1.0 新增）**
+  - 底部右下角集成 **苹果 SF 风格麦克风与收起键盘图标**（iOS 26 液态玻璃与经典 iOS 18 均完整保留），点击麦克风呼出 **60fps 实时声波语音听写面板**（支持普通话 / English 一键切换、实时流式上屏与精简 ROM 系统语音回退）。
+  - 设置页新增 **「隐藏桌面图标」** 开关（隐藏后仍可随时通过长按键盘地球仪 🌐 →「键盘设置…」或系统输入法设置重新进入）。
+- **经典苹果手感与清脆 Taptic 震感（v1.1.0 重调）**
+  - 优先调用 Android 11+ 线性马达硬件 `PRIMITIVE_CLICK` / `PRIMITIVE_THUD` / `PRIMITIVE_LOW_TICK` 原语与短促高幅瞬态脉冲，彻底告别发闷软绵感，搭配苹果三音色按键音（普通键清脆 Tock、退格键低沉闷响、功能键短促机械音）。
 - **高清渐变表情面板**
   - 8 大分类 + 最近使用，支持中/英/拼音实时搜索、长按 6 肤色选择器，并可在设置中随时切换为系统自带字体/表情。
 
@@ -99,8 +97,8 @@
 
 ## 隐私与离线说明
 
-本应用 **未在 `AndroidManifest.xml` 中声明 `INTERNET` 或任何网络权限**。  
-所有拼音解码、模糊音、自学习词频、文本替换与表情搜索均 **100% 在本机离线完成**，绝无广告、无数据埋点、无云端上传。
+本应用 **未在 `AndroidManifest.xml` 中声明 `INTERNET` 或任何网络权限**（仅在首次主动点击麦克风时按需申请 `RECORD_AUDIO` 录音权限供系统语音识别服务使用）。  
+所有拼音解码、错拼纠错、模糊音、自然联想、自学习词频、文本替换与表情搜索均 **100% 在本机离线完成**，绝无广告、无数据埋点、无云端上传。
 
 ---
 

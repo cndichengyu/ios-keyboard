@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS 键盘 — 给安卓的苹果原生液态玻璃输入法</title>
+  <meta name="description" content="1:1 复刻苹果 iOS 26 液态玻璃与经典 iOS 18 双风格安卓原生输入法。13.6 万本地离线词库、九宫格与全拼整句、三音色按键音、长按空格触控板、零网络权限、永久免费无广告。" />
+  <meta property="og:title" content="iOS 键盘 — 给安卓的苹果原生输入法" />
+  <meta property="og:description" content="1:1 复刻 iOS 26 液态玻璃与经典 iOS 18 双风格 · 13.6 万离线词库 · 零联网权限" />
+  <meta property="og:image" content="https://cndichengyu.github.io/ios-keyboard/images/hero.png" />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="apple-touch-icon" href="images/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Liquid Glass Mesh Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Floating Liquid Glass Header -->
+  <header class="glass-nav-wrap">
+    <nav class="glass-nav" aria-label="主导航">
+      <a href="#top" class="brand">
+        <img src="images/icon.png" alt="iOS 键盘图标" class="brand-icon" />
+        <span class="brand-name">iOS 键盘</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#interactive">交互试玩</a>
+        <a href="#compare">双风格对比</a>
+        <a href="#features">核心特性</a>
+        <a href="#gallery">实机截图</a>
+        <a href="#download">下载安装</a>
+        <a href="#coffee">请喝咖啡</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-pill" type="button" title="切换浅色/深色主题" aria-label="切换浅色或深色主题">
+          <span class="theme-ico">◐</span>
+        </button>
+        <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.0.0-release.apk" class="btn-nav-dl">
+          免费下载 APK
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-badge glass-pill">
+        <span class="dot-live"></span>
+        <span>Android 8.0+ 原生 IME · 零网络权限 · 13.6 万离线词库</span>
+      </div>
+
+      <h1 class="hero-title">
+        苹果原生输入手感，<br />
+        <span class="gradient-text">以液态玻璃重塑于安卓。</span>
+      </h1>
+
+      <p class="hero-sub">
+        1:1 复刻 <strong>iOS 26 液态玻璃（Liquid Glass）</strong> 与 <strong>经典 iOS 18</strong> 双风格。<br />
+        原生 AGSL 光学折射、全拼 26 键整句连拼、九宫格 T9、苹果三音色与长按空格触控板，100% 本机离线运行。
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.0.0-release.apk" class="btn-primary">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>直接下载 APK</span>
+          <span class="btn-meta">v1.0.0 · 33 MB</span>
+        </a>
+        <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest" target="_blank" rel="noopener" class="btn-glass">
+          GitHub 发布页 ↗
+        </a>
+        <a href="#coffee" class="btn-coffee">
+          ☕ 请开发者喝杯咖啡
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong>136,544</strong>
+          <span>内置离线中文词条</span>
+        </div>
+        <div class="stat-pill">
+          <strong>21,292</strong>
+          <span>离线英文与缩写词典</span>
+        </div>
+        <div class="stat-pill">
+          <strong>0 权限</strong>
+          <span>未声明任何联网权限</span>
+        </div>
+        <div class="stat-pill">
+          <strong>双风格</strong>
+          <span>iOS 26 液态玻璃 / iOS 18</span>
+        </div>
+      </div>
+
+      <div class="hero-stage glass-card">
+        <img src="images/hero.png" alt="iOS 键盘主视觉预览：实时折射放大镜、iOS 26 液态玻璃 26 键与地球仪悬浮菜单" class="hero-img" />
+      </div>
+    </section>
+
+    <!-- Interactive Live Web Playground -->
+    <section id="interactive" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">LIVE PLAYGROUND</span>
+        <h2>不用下载，先在网页里点按感受一下</h2>
+        <p>体验 iOS 26 液态玻璃开关的膨胀折射动效、按键弹出放大镜，以及 Web Audio 实时合成的苹果三音色 Tock 按键音。</p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Interactive Liquid Glass Controls Card -->
+        <div class="glass-card pg-controls">
+          <div class="pg-card-head">
+            <h3>实时液态玻璃控件</h3>
+            <span class="chip-soft">可点击 / 拖动体验</span>
+          </div>
+
+          <div class="demo-setting-row" data-toggle="lgStyle">
+            <div class="demo-row-left">
+              <span class="ios-badge" style="background:#007AFF">✦</span>
+              <span>iOS 26 液态玻璃</span>
+            </div>
+            <button type="button" class="lg-switch on" id="swLgStyle" role="switch" aria-checked="true" aria-label="切换液态玻璃风格">
+              <span class="lg-thumb"></span>
+            </button>
+          </div>
+
+          <div class="demo-setting-row" data-toggle="kbSound">
+            <div class="demo-row-left">
+              <span class="ios-badge" style="background:#34C759">♪</span>
+              <span>苹果三音色按键音</span>
+            </div>
+            <button type="button" class="lg-switch on" id="swSound" role="switch" aria-checked="true" aria-label="开启或关闭按键音">
+              <span class="lg-thumb"></span>
+            </button>
+          </div>
+
+          <div class="demo-setting-row" data-toggle="kbDark">
+            <div class="demo-row-left">
+              <span class="ios-badge" style="background:#5856D6">☾</span>
+              <span>键盘深色外观</span>
+            </div>
+            <button type="button" class="lg-switch" id="swDarkKb" role="switch" aria-checked="false" aria-label="切换键盘深浅外观">
+              <span class="lg-thumb"></span>
+            </button>
+          </div>
+
+          <div class="pg-note">
+            <p><strong>安卓实机更惊艳：</strong>在 Android 13+ 真机上，设置开关与按键放大镜均由 <strong>AGSL 硬件着色器（RuntimeShader）</strong> 逐像素折射下方画面与滑轨边缘，并配合硬件跨窗口毛玻璃。</p>
+          </div>
+        </div>
+
+        <!-- Interactive Mini iOS 26 Keyboard -->
+        <div class="glass-card pg-kb-wrap">
+          <div class="pg-screen-bar">
+            <div class="pg-textbox" id="demoOutput" aria-live="polite">
+              <span class="pg-placeholder">点击下方键帽试打，听听清脆的苹果三音色按键音…</span>
+            </div>
+            <button type="button" id="demoClear" class="chip-clear" title="清空">清空</button>
+          </div>
+
+          <div id="miniKb" class="mini-kb is-lg">
+            <div class="mini-cands" id="miniCands">
+              <button type="button" data-word="我">我</button>
+              <button type="button" data-word="你">你</button>
+              <button type="button" data-word="苹果">苹果</button>
+              <button type="button" data-word="液态玻璃">液态玻璃</button>
+              <button type="button" data-word="丝滑">丝滑</button>
+              <button type="button" data-word="真香">真香</button>
+              <button type="button" data-word="好用">好用</button>
+            </div>
+            <div class="kb-row">
+              <button type="button" class="k" data-k="Q">Q</button>
+              <button type="button" class="k" data-k="W">W</button>
+              <button type="button" class="k" data-k="E">E</button>
+              <button type="button" class="k" data-k="R">R</button>
+              <button type="button" class="k" data-k="T">T</button>
+              <button type="button" class="k" data-k="Y">Y</button>
+              <button type="button" class="k" data-k="U">U</button>
+              <button type="button" class="k" data-k="I">I</button>
+              <button type="button" class="k" data-k="O">O</button>
+              <button type="button" class="k" data-k="P">P</button>
+            </div>
+            <div class="kb-row row-2">
+              <button type="button" class="k" data-k="A">A</button>
+              <button type="button" class="k" data-k="S">S</button>
+              <button type="button" class="k" data-k="D">D</button>
+              <button type="button" class="k" data-k="F">F</button>
+              <button type="button" class="k" data-k="G">G</button>
+              <button type="button" class="k" data-k="H">H</button>
+              <button type="button" class="k" data-k="J">J</button>
+              <button type="button" class="k" data-k="K">K</button>
+              <button type="button" class="k" data-k="L">L</button>
+            </div>
+            <div class="kb-row row-3">
+              <button type="button" class="k k-mod" data-act="shift">⇧</button>
+              <button type="button" class="k" data-k="Z">Z</button>
+              <button type="button" class="k" data-k="X">X</button>
+              <button type="button" class="k" data-k="C">C</button>
+              <button type="button" class="k" data-k="V">V</button>
+              <button type="button" class="k" data-k="B">B</button>
+              <button type="button" class="k" data-k="N">N</button>
+              <button type="button" class="k" data-k="M">M</button>
+              <button type="button" class="k k-mod k-del" data-act="del">⌫</button>
+            </div>
+            <div class="kb-row row-4">
+              <button type="button" class="k k-mod" data-act="sym">123</button>
+              <button type="button" class="k k-mod" data-act="emoji">☺</button>
+              <button type="button" class="k k-space" data-act="space"><span class="sp-mark">拼</span></button>
+              <button type="button" class="k k-mod k-ret" data-act="ret">↵</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After Comparison Slider -->
+    <section id="compare" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">DUAL VISUAL STYLES</span>
+        <h2>iOS 26 液态玻璃 × 经典 iOS 18，随时一键切换</h2>
+        <p>左右拖动中央透明滑杆，逐像素对比两套苹果原味视觉语言。</p>
+      </div>
+
+      <div class="compare-layout">
+        <div class="compare-frame glass-card">
+          <div class="compare-stage" id="compareStage">
+            <img src="images/kb-classic18.png" alt="经典 iOS 18 风格键盘" class="compare-img" draggable="false" />
+            <div class="compare-overlay" id="compareOverlay">
+              <img src="images/kb-pinyin26.png" alt="iOS 26 液态玻璃风格键盘" class="compare-img" draggable="false" />
+            </div>
+            <span class="compare-tag tag-left">✦ iOS 26 液态玻璃</span>
+            <span class="compare-tag tag-right">经典 iOS 18</span>
+            <div class="compare-divider" id="compareDivider">
+              <div class="compare-knob" aria-label="拖动对比">⇆</div>
+            </div>
+            <input type="range" min="5" max="95" value="56" id="compareRange" class="compare-range" aria-label="拖动对比液态玻璃与经典风格" />
+          </div>
+        </div>
+
+        <div class="compare-notes">
+          <div class="glass-card note-card">
+            <div class="note-tag blue">✦ iOS 26 液态玻璃（Liquid Glass）</div>
+            <h3>通透、圆润、充满光学层次</h3>
+            <ul>
+              <li>34dp 冰银磨砂大圆角托盘 + Android 12+ 硬件跨窗口实时模糊，柔和透出下方应用色彩</li>
+              <li>四行全统一纯净亮白 10dp 圆角方键与空白空格键，右下角极简「拼 / 九 / EN」标识</li>
+              <li>按住字符弹出 AGSL 实时折射玻璃放大镜，长按地球仪弹出折射玻璃悬浮菜单</li>
+              <li>设置页内置 AGSL 实时折射液态玻璃开关，轻点与拖动均有膨胀越轨折射动效</li>
+            </ul>
+          </div>
+
+          <div class="glass-card note-card">
+            <div class="note-tag gray">经典 iOS 18</div>
+            <h3>历久弥新，经典耐看</h3>
+            <ul>
+              <li>经典浅银灰底托 + 灰底功能键与纯白字符键高对比层次</li>
+              <li>苹果标志性连体水滴按键放大气泡与经典底部工具栏</li>
+              <li>无论浅色还是深色模式，键帽阴影与字符字重均精细校准</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features Section -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">CRAFTSMANSHIP</span>
+        <h2>不止好看，每一处手感都按苹果标准打磨</h2>
+        <p>内置独立 C/Kotlin 级内存映射词库与原生自绘键盘视图，兼顾秒开速度与细腻反馈。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-wide glass-card">
+          <div class="bento-copy">
+            <span class="ios-badge-lg" style="background:#007AFF">✦</span>
+            <h3>真 AGSL 光学折射与液态物理开关</h3>
+            <p>拒绝假半透明贴图。Android 13+ 使用原生 AGSL RuntimeShader 实现真实弯月面折射、边缘 RGB 棱镜色散与果冻回弹物理——按键放大镜、地球仪菜单与设置页开关全部实时光学渲染。</p>
+          </div>
+          <div class="bento-media-pair">
+            <img src="images/switch-glass.png" alt="AGSL 液态玻璃开关飞行态实机特写" class="bento-shot-wide" />
+          </div>
+        </article>
+
+        <article class="bento-card glass-card">
+          <span class="ios-badge-lg" style="background:#5856D6">拼</span>
+          <h3>13.6 万离线词库 · Viterbi 整句连拼</h3>
+          <p>内存映射（mmap）秒速加载，支持全拼整句智能分词、首字母简拼、11 组模糊音、上屏高频联想与本地 SQLite 词频自学习。</p>
+        </article>
+
+        <article class="bento-card glass-card">
+          <span class="ios-badge-lg" style="background:#30B0C7">九</span>
+          <h3>全拼 26 键 / 九宫格 T9 / 英文三栏</h3>
+          <p>九宫格配备可滚动左侧标点与音节筛选竖栏、计算器数字盘与分类符号表；英文键盘支持三栏预测、智能缩写与拼写纠错。</p>
+        </article>
+
+        <article class="bento-card glass-card">
+          <span class="ios-badge-lg" style="background:#34C759">♪</span>
+          <h3>苹果三音色按键音与细腻触感</h3>
+          <p>独立区分普通键清脆 Tock、退格键低沉闷响与功能键短促机械音，搭配分级震动反馈与触控板逐格刻度感。</p>
+        </article>
+
+        <article class="bento-card glass-card">
+          <span class="ios-badge-lg" style="background:#FF9500">⎵</span>
+          <h3>苹果标志性手势全覆盖</h3>
+          <p>长按空格 0.3 秒进入全键盘触控板微调光标；长按地球仪切换左/右手单手模式；退格左滑一键清屏；双击空格出句号；长按字符滑选变体。</p>
+        </article>
+
+        <article class="bento-card glass-card">
+          <span class="ios-badge-lg" style="background:#FF2D55">☺</span>
+          <h3>高清渐变表情与本地文本替换</h3>
+          <p>内置 8 大分类高清渐变表情，支持中/英/拼音实时搜索与 6 肤色长按滑选；内置 iOS 风格文本替换短码自动展开。</p>
+        </article>
+
+        <article class="bento-card bento-wide glass-card privacy-card">
+          <div class="bento-copy">
+            <span class="ios-badge-lg" style="background:#34C759">🔒</span>
+            <h3>零网络权限 · 输入隐私 100% 留在本机</h3>
+            <p>安装包 <code>AndroidManifest.xml</code> 未声明 <code>INTERNET</code> 及任何网络相关权限。所有拼音解码、自学习词频、文本替换与表情搜索均完全离线运行，绝无广告、统计或云端上传。</p>
+          </div>
+          <div class="privacy-pills">
+            <span>✓ 无 INTERNET 权限</span>
+            <span>✓ 无广告与弹窗</span>
+            <span>✓ 无账号登录</span>
+            <span>✓ 永久免费使用</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Real Device Gallery -->
+    <section id="gallery" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">REAL SCREENSHOTS</span>
+        <h2>全套真机实拍，所见即所得</h2>
+        <p>以下所有图片均截取自 v1.0.0 正式安装包，点击任意画面可放大检视细节。</p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="截图分类">
+        <button type="button" class="filter-tab active" data-filter="all">全部场景</button>
+        <button type="button" class="filter-tab" data-filter="glass">液态玻璃</button>
+        <button type="button" class="filter-tab" data-filter="layout">布局与表情</button>
+        <button type="button" class="filter-tab" data-filter="settings">设置与深色</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <figure class="shot-card glass-card" data-cat="glass">
+          <img src="images/kb-pinyin26.png" alt="iOS 26 液态玻璃全拼 26 键" loading="lazy" />
+          <figcaption><strong>iOS 26 液态玻璃 · 全拼 26 键</strong><span>34dp 磨砂玻璃托盘与纯白方键</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="glass">
+          <img src="images/kb-lens.png" alt="AGSL 实时折射按键放大镜" loading="lazy" />
+          <figcaption><strong>AGSL 折射按键放大镜</strong><span>按住字符键实时折射邻键光影</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="glass">
+          <img src="images/kb-globe-menu.png" alt="长按地球仪折射悬浮菜单" loading="lazy" />
+          <figcaption><strong>地球仪悬浮折射菜单</strong><span>快切布局与左/右手单手键盘</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="layout">
+          <img src="images/kb-composing.png" alt="拼音整句连拼与候选栏" loading="lazy" />
+          <figcaption><strong>整句连拼与智能分词</strong><span>13.6 万离线大词库秒出首选</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="layout">
+          <img src="images/kb-pinyin9.png" alt="简体拼音九宫格 T9" loading="lazy" />
+          <figcaption><strong>简体拼音 · 九宫格 T9</strong><span>左侧标点/音节竖栏与数字符号表</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="layout">
+          <img src="images/kb-english.png" alt="English (US) 英文三栏预测" loading="lazy" />
+          <figcaption><strong>English (US) 三栏预测</strong><span>自动小写显示与缩写智能纠错</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="layout">
+          <img src="images/kb-emoji.png" alt="高清渐变表情面板与搜索" loading="lazy" />
+          <figcaption><strong>高清渐变表情面板</strong><span>支持中英拼音搜索与 6 肤色滑选</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="glass">
+          <img src="images/kb-classic18.png" alt="经典 iOS 18 风格键盘" loading="lazy" />
+          <figcaption><strong>经典 iOS 18 风格</strong><span>保留经典灰底功能键与水滴气泡</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="settings">
+          <img src="images/settings-home.png" alt="简洁苹果风设置页" loading="lazy" />
+          <figcaption><strong>极简苹果风设置页</strong><span>内置打字体验台与折射胶囊底栏</span></figcaption>
+        </figure>
+        <figure class="shot-card glass-card" data-cat="settings">
+          <img src="images/kb-dark.png" alt="深色模式液态玻璃键盘" loading="lazy" />
+          <figcaption><strong>深色模式 · 液态玻璃</strong><span>黑曜石深色毛玻璃与柔和键面微光</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Obsidian Dark Mode Showcase -->
+    <section class="dark-showcase">
+      <div class="container">
+        <div class="section-head dark-head">
+          <span class="eyebrow">DARK APPEARANCE</span>
+          <h2>深色模式，同样通透克制</h2>
+          <p>跟随系统深浅色自动切换。深夜打字不刺眼，依然保留标志性的毛玻璃柔光层次与高对比字符。</p>
+        </div>
+        <div class="dark-banner-wrap">
+          <img src="images/dark-banner.png" alt="iOS 键盘深色模式键盘与设置页双机实拍" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & 2-Step Activation -->
+    <section id="download" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">DOWNLOAD</span>
+        <h2>免费下载，2 步完成启用</h2>
+        <p>独立签名打包发布，免费开放使用，不开放源代码。</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="glass-card dl-card">
+          <div class="dl-top">
+            <img src="images/icon.png" alt="iOS 键盘" class="dl-icon" />
+            <div>
+              <h3>iOS 键盘 v1.0.0 正式版</h3>
+              <p class="dl-meta">Android 8.0+ (API 26+) · arm64 / 通用 APK · 33 MB</p>
+            </div>
+          </div>
+
+          <div class="dl-actions">
+            <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.0.0-release.apk" class="btn-primary btn-full">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>下载 iOS-Keyboard-v1.0.0-release.apk</span>
+            </a>
+            <a href="https://github.com/cndichengyu/ios-keyboard/releases" target="_blank" rel="noopener" class="btn-glass btn-full">
+              查看历史版本与更新日志 ↗
+            </a>
+          </div>
+
+          <div class="sha-box">
+            <div class="sha-head">
+              <span>SHA-256 完整性校验</span>
+              <button type="button" id="copySha" class="btn-copy">复制</button>
+            </div>
+            <code id="shaCode">1e32305a11fbbbd9220bd35a989565b570b09662dcd3239e88cf5949e140df34</code>
+          </div>
+
+          <p class="closed-note">
+            说明：本项目以<strong>闭源免费软件</strong>形式发布，仓库仅公开使用文档、官方网站与已打包安装包，不含源代码。
+          </p>
+        </div>
+
+        <div class="glass-card steps-card">
+          <h3>2 步极速上手</h3>
+          <ol class="setup-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>安装并勾选启用</strong>
+                <p>安装 APK 后打开「iOS 键盘」App，按引导前往系统输入法管理页，勾选启用「iOS 键盘」。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>设为默认输入法</strong>
+                <p>返回 App 点击「切换键盘」选中「iOS 键盘」，即可直接在首页「实时打字体验台」中试打调校。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>推荐解锁手势</strong>
+                <p>试试<strong>长按空格</strong>滑动移光标、<strong>长按地球仪</strong>切换单手键盘与九宫格、<strong>退格左滑</strong>快速清空拼音！</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coffee Appreciation Section -->
+    <section id="coffee" class="section container">
+      <div class="coffee-card glass-card">
+        <div class="coffee-banner">
+          <div class="coffee-icon">☕</div>
+          <div>
+            <h2>请开发者喝杯咖啡吧</h2>
+            <p>独立打磨 · 永久免费 · 无广告 · 纯本地离线</p>
+          </div>
+        </div>
+
+        <div class="coffee-body">
+          <p class="coffee-desc">
+            如果这款苹果风格输入法让你的安卓打字体验更丝滑顺手，欢迎请我喝杯咖啡，鼓励持续维护词库、手势与液态玻璃细节～
+          </p>
+
+          <div class="pay-tabs" role="tablist">
+            <button type="button" class="pay-tab active wechat" data-pay="wechat">微信支付</button>
+            <button type="button" class="pay-tab alipay" data-pay="alipay">支付宝</button>
+          </div>
+
+          <div class="qr-stage wechat" id="qrStage">
+            <div class="qr-paper">
+              <img src="images/qr-wechat.png" alt="微信赞赏收款码" id="qrImg" />
+            </div>
+            <p class="qr-tip" id="qrTip">打开微信扫一扫 · 感谢请喝咖啡</p>
+          </div>
+
+          <a href="images/qr-wechat.png" download="iOS-Keyboard-WeChat-Coffee.png" id="qrDownload" class="btn-save-qr wechat">
+            保存微信收款码图片
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/icon.png" alt="iOS 键盘" />
+        <div>
+          <strong>iOS 键盘</strong>
+          <span>独立打磨的安卓原生苹果风格输入法</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/cndichengyu/ios-keyboard" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest" target="_blank" rel="noopener">下载安装包</a>
+        <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">姊妹作品：备忘录 (Memo Notes)</a>
+      </div>
+      <p class="footer-copy">
+        © 2026 cndichengyu · 免费闭源分发，保留所有权利。本应用与 Apple Inc. 无官方隶属关系。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button type="button" class="lb-close" id="lbClose" aria-label="关闭预览">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <div class="lb-content">
+      <img id="lbImg" src="" alt="" />
+      <p id="lbCaption"></p>
+    </div>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

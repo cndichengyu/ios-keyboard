@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>iOS 键盘 — 给安卓的苹果原生液态玻璃输入法</title>
-  <meta name="description" content="1:1 复刻苹果 iOS 26 液态玻璃与经典 iOS 18 双风格安卓原生输入法。13.6 万本地离线词库、九宫格与全拼整句、三音色按键音、长按空格触控板、零网络权限、永久免费无广告。" />
+  <meta name="description" content="1:1 复刻苹果 iOS 26 液态玻璃与经典 iOS 18 双风格安卓原生输入法。13.6 万本地离线词库、全拼与九宫格、苹果三音色按键音、长按空格触控板、零网络权限、永久免费无广告。" />
   <meta property="og:title" content="iOS 键盘 — 给安卓的苹果原生输入法" />
   <meta property="og:description" content="1:1 复刻 iOS 26 液态玻璃与经典 iOS 18 双风格 · 13.6 万离线词库 · 零联网权限" />
   <meta property="og:image" content="https://cndichengyu.github.io/ios-keyboard/images/hero.png" />
@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Ambient Liquid Glass Mesh Background -->
+  <!-- Ambient Liquid Glass Mesh + Precision Keycap Matrix Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
+    <div class="key-matrix-grid"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
@@ -29,7 +30,8 @@
         <span class="brand-ver">v1.0.0</span>
       </a>
       <div class="nav-links">
-        <a href="#interactive">交互试玩</a>
+        <a href="#interactive">键盘试玩台</a>
+        <a href="#soundlab">三音色实验室</a>
         <a href="#compare">双风格对比</a>
         <a href="#features">核心特性</a>
         <a href="#gallery">实机截图</a>
@@ -48,21 +50,30 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero Section with Floating Tactile iOS 26 Keycaps -->
     <section class="hero container">
+      <div class="floating-keys" aria-hidden="true">
+        <button type="button" class="float-key fk-1" data-tone="letter" tabindex="-1">Q</button>
+        <button type="button" class="float-key fk-2" data-tone="mod" tabindex="-1">⇧</button>
+        <button type="button" class="float-key fk-3" data-tone="mod" tabindex="-1">🌐</button>
+        <button type="button" class="float-key fk-4" data-tone="letter" tabindex="-1">拼</button>
+        <button type="button" class="float-key fk-5" data-tone="del" tabindex="-1">⌫</button>
+        <button type="button" class="float-key fk-6 fk-blue" data-tone="mod" tabindex="-1">↵</button>
+      </div>
+
       <div class="hero-badge glass-pill">
         <span class="dot-live"></span>
         <span>Android 8.0+ 原生 IME · 零网络权限 · 13.6 万离线词库</span>
       </div>
 
       <h1 class="hero-title">
-        苹果原生输入手感，<br />
-        <span class="gradient-text">以液态玻璃重塑于安卓。</span>
+        每一颗键帽的清脆落指，<br />
+        <span class="gradient-text">苹果液态玻璃，现已登陆安卓。</span>
       </h1>
 
       <p class="hero-sub">
         1:1 复刻 <strong>iOS 26 液态玻璃（Liquid Glass）</strong> 与 <strong>经典 iOS 18</strong> 双风格。<br />
-        原生 AGSL 光学折射、全拼 26 键整句连拼、九宫格 T9、苹果三音色与长按空格触控板，100% 本机离线运行。
+        原生 AGSL 光学折射、全拼 26 键整句、九宫格 T9、三音色按键音与长按 <kbd class="inline-kbd">␣</kbd> 触控板移光标，100% 本机离线运行。
       </p>
 
       <div class="hero-cta">
@@ -71,12 +82,36 @@
           <span>直接下载 APK</span>
           <span class="btn-meta">v1.0.0 · 33 MB</span>
         </a>
-        <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest" target="_blank" rel="noopener" class="btn-glass">
-          GitHub 发布页 ↗
+        <a href="#interactive" class="btn-glass">
+          ⌨ 网页在线试打
         </a>
         <a href="#coffee" class="btn-coffee">
-          ☕ 请开发者喝杯咖啡
+          ☕ 请喝杯咖啡
         </a>
+      </div>
+
+      <!-- Tactile Keyboard Gesture Strip (Clickable keycap pills) -->
+      <div class="gesture-strip" aria-label="标志性手势速览">
+        <button type="button" class="gesture-chip" data-tone="mod">
+          <kbd class="mini-kbd">长按 ␣</kbd>
+          <span>触控板微调光标</span>
+        </button>
+        <button type="button" class="gesture-chip" data-tone="mod">
+          <kbd class="mini-kbd">长按 🌐</kbd>
+          <span>单手模式与布局</span>
+        </button>
+        <button type="button" class="gesture-chip" data-tone="del">
+          <kbd class="mini-kbd">⌫ 左滑</kbd>
+          <span>一键清空拼音</span>
+        </button>
+        <button type="button" class="gesture-chip" data-tone="letter">
+          <kbd class="mini-kbd">双击 ␣</kbd>
+          <span>快捷输入句号</span>
+        </button>
+      </div>
+
+      <div class="hero-stage glass-card">
+        <img src="images/hero.png" alt="iOS 键盘主视觉预览：实时折射放大镜、iOS 26 液态玻璃 26 键与地球仪悬浮菜单" class="hero-img" />
       </div>
 
       <div class="hero-stats">
@@ -93,30 +128,33 @@
           <span>未声明任何联网权限</span>
         </div>
         <div class="stat-pill">
-          <strong>双风格</strong>
-          <span>iOS 26 液态玻璃 / iOS 18</span>
+          <strong>3 套布局</strong>
+          <span>26 键 / 九宫格 / 英文</span>
         </div>
-      </div>
-
-      <div class="hero-stage glass-card">
-        <img src="images/hero.png" alt="iOS 键盘主视觉预览：实时折射放大镜、iOS 26 液态玻璃 26 键与地球仪悬浮菜单" class="hero-img" />
       </div>
     </section>
 
-    <!-- Interactive Live Web Playground -->
+    <!-- Interactive Multi-Layout iOS 26 Keyboard Studio -->
     <section id="interactive" class="section container">
       <div class="section-head">
-        <span class="eyebrow">LIVE PLAYGROUND</span>
-        <h2>不用下载，先在网页里点按感受一下</h2>
-        <p>体验 iOS 26 液态玻璃开关的膨胀折射动效、按键弹出放大镜，以及 Web Audio 实时合成的苹果三音色 Tock 按键音。</p>
+        <span class="eyebrow">INTERACTIVE KEYBOARD STUDIO</span>
+        <h2>把 iOS 26 键盘搬进网页，现在就试打</h2>
+        <p>支持直接敲击<strong>你的电脑实体键盘</strong>联动同步！也可点击切换全拼 26 键 / 九宫格 / 英文 / 表情，或<strong>长按空格 0.3 秒</strong>体验触控板微调光标。</p>
       </div>
 
       <div class="playground-grid">
-        <!-- Interactive Liquid Glass Controls Card -->
+        <!-- Left: Interactive Controls & Mode Switcher -->
         <div class="glass-card pg-controls">
           <div class="pg-card-head">
-            <h3>实时液态玻璃控件</h3>
-            <span class="chip-soft">可点击 / 拖动体验</span>
+            <h3>实时调校与布局</h3>
+            <span class="chip-soft" id="physHint">⌨ 支持实体键盘打字</span>
+          </div>
+
+          <!-- Segmented Layout Switcher -->
+          <div class="layout-seg" role="tablist" aria-label="键盘布局切换">
+            <button type="button" class="seg-btn active" data-layout="pinyin26">全拼 26 键</button>
+            <button type="button" class="seg-btn" data-layout="pinyin9">九宫格 T9</button>
+            <button type="button" class="seg-btn" data-layout="english">English</button>
           </div>
 
           <div class="demo-setting-row" data-toggle="lgStyle">
@@ -149,72 +187,195 @@
             </button>
           </div>
 
-          <div class="pg-note">
-            <p><strong>安卓实机更惊艳：</strong>在 Android 13+ 真机上，设置开关与按键放大镜均由 <strong>AGSL 硬件着色器（RuntimeShader）</strong> 逐像素折射下方画面与滑轨边缘，并配合硬件跨窗口毛玻璃。</p>
+          <div class="pg-tips-box">
+            <div class="pg-tip-item">
+              <kbd class="mini-kbd">pingguo</kbd>
+              <span>试试拼出「苹果」「yetaiboli」「nihao」「sihua」</span>
+            </div>
+            <div class="pg-tip-item">
+              <kbd class="mini-kbd">按住空格</kbd>
+              <span>0.3s 键面字符渐隐，左右拖动直接移动蓝色光标</span>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive Mini iOS 26 Keyboard -->
+        <!-- Right: Full Multi-Layout Interactive iOS 26 Keyboard -->
         <div class="glass-card pg-kb-wrap">
           <div class="pg-screen-bar">
-            <div class="pg-textbox" id="demoOutput" aria-live="polite">
-              <span class="pg-placeholder">点击下方键帽试打，听听清脆的苹果三音色按键音…</span>
+            <div class="pg-textbox" id="demoOutput" tabindex="0" aria-live="polite">
+              <span class="pg-placeholder">点下方键帽或直接敲电脑键盘试打（如输入 pingguo / nihao）…</span>
             </div>
             <button type="button" id="demoClear" class="chip-clear" title="清空">清空</button>
           </div>
 
-          <div id="miniKb" class="mini-kb is-lg">
-            <div class="mini-cands" id="miniCands">
-              <button type="button" data-word="我">我</button>
-              <button type="button" data-word="你">你</button>
-              <button type="button" data-word="苹果">苹果</button>
-              <button type="button" data-word="液态玻璃">液态玻璃</button>
-              <button type="button" data-word="丝滑">丝滑</button>
-              <button type="button" data-word="真香">真香</button>
-              <button type="button" data-word="好用">好用</button>
+          <div id="miniKb" class="mini-kb is-lg" data-mode="pinyin26">
+            <!-- Top Candidate / Predictive Bar -->
+            <div class="mini-cands" id="miniCands"></div>
+
+            <!-- Trackpad Mode Toast Overlay -->
+            <div class="trackpad-banner" id="trackpadBanner" hidden>
+              <span>✦ 触控板光标模式 · 左右拖动微调光标</span>
             </div>
-            <div class="kb-row">
-              <button type="button" class="k" data-k="Q">Q</button>
-              <button type="button" class="k" data-k="W">W</button>
-              <button type="button" class="k" data-k="E">E</button>
-              <button type="button" class="k" data-k="R">R</button>
-              <button type="button" class="k" data-k="T">T</button>
-              <button type="button" class="k" data-k="Y">Y</button>
-              <button type="button" class="k" data-k="U">U</button>
-              <button type="button" class="k" data-k="I">I</button>
-              <button type="button" class="k" data-k="O">O</button>
-              <button type="button" class="k" data-k="P">P</button>
+
+            <!-- Layout 1: Pinyin 26 & English QWERTY -->
+            <div class="kb-pane" id="paneQwerty">
+              <div class="kb-row">
+                <button type="button" class="k" data-k="Q">Q</button>
+                <button type="button" class="k" data-k="W">W</button>
+                <button type="button" class="k" data-k="E">E</button>
+                <button type="button" class="k" data-k="R">R</button>
+                <button type="button" class="k" data-k="T">T</button>
+                <button type="button" class="k" data-k="Y">Y</button>
+                <button type="button" class="k" data-k="U">U</button>
+                <button type="button" class="k" data-k="I">I</button>
+                <button type="button" class="k" data-k="O">O</button>
+                <button type="button" class="k" data-k="P">P</button>
+              </div>
+              <div class="kb-row row-2">
+                <button type="button" class="k" data-k="A">A</button>
+                <button type="button" class="k" data-k="S">S</button>
+                <button type="button" class="k" data-k="D">D</button>
+                <button type="button" class="k" data-k="F">F</button>
+                <button type="button" class="k" data-k="G">G</button>
+                <button type="button" class="k" data-k="H">H</button>
+                <button type="button" class="k" data-k="J">J</button>
+                <button type="button" class="k" data-k="K">K</button>
+                <button type="button" class="k" data-k="L">L</button>
+              </div>
+              <div class="kb-row row-3">
+                <button type="button" class="k k-mod" data-act="shift">⇧</button>
+                <button type="button" class="k" data-k="Z">Z</button>
+                <button type="button" class="k" data-k="X">X</button>
+                <button type="button" class="k" data-k="C">C</button>
+                <button type="button" class="k" data-k="V">V</button>
+                <button type="button" class="k" data-k="B">B</button>
+                <button type="button" class="k" data-k="N">N</button>
+                <button type="button" class="k" data-k="M">M</button>
+                <button type="button" class="k k-mod k-del" data-act="del">⌫</button>
+              </div>
+              <div class="kb-row row-4">
+                <button type="button" class="k k-mod" data-act="sym">123</button>
+                <button type="button" class="k k-mod" data-act="emoji">☺</button>
+                <button type="button" class="k k-space" id="spaceKey" data-act="space">
+                  <span class="sp-mark" id="spaceMark">拼</span>
+                </button>
+                <button type="button" class="k k-mod k-ret" data-act="ret">↵</button>
+              </div>
             </div>
-            <div class="kb-row row-2">
-              <button type="button" class="k" data-k="A">A</button>
-              <button type="button" class="k" data-k="S">S</button>
-              <button type="button" class="k" data-k="D">D</button>
-              <button type="button" class="k" data-k="F">F</button>
-              <button type="button" class="k" data-k="G">G</button>
-              <button type="button" class="k" data-k="H">H</button>
-              <button type="button" class="k" data-k="J">J</button>
-              <button type="button" class="k" data-k="K">K</button>
-              <button type="button" class="k" data-k="L">L</button>
+
+            <!-- Layout 2: Pinyin 9-Key T9 -->
+            <div class="kb-pane" id="paneT9" hidden>
+              <div class="t9-grid">
+                <div class="t9-rail">
+                  <button type="button" class="k k-rail" data-punc="，">，</button>
+                  <button type="button" class="k k-rail" data-punc="。">。</button>
+                  <button type="button" class="k k-rail" data-punc="？">？</button>
+                  <button type="button" class="k k-rail" data-punc="！">！</button>
+                </div>
+                <div class="t9-main">
+                  <div class="kb-row">
+                    <button type="button" class="k k-t9" data-t9="1"><span>@ /</span><small>分词</small></button>
+                    <button type="button" class="k k-t9" data-t9="2"><span>ABC</span><small>2</small></button>
+                    <button type="button" class="k k-t9" data-t9="3"><span>DEF</span><small>3</small></button>
+                    <button type="button" class="k k-mod k-del" data-act="del">⌫</button>
+                  </div>
+                  <div class="kb-row">
+                    <button type="button" class="k k-t9" data-t9="4"><span>GHI</span><small>4</small></button>
+                    <button type="button" class="k k-t9" data-t9="5"><span>JKL</span><small>5</small></button>
+                    <button type="button" class="k k-t9" data-t9="6"><span>MNO</span><small>6</small></button>
+                    <button type="button" class="k k-mod" data-punc="，">，</button>
+                  </div>
+                  <div class="kb-row">
+                    <button type="button" class="k k-t9" data-t9="7"><span>PQRS</span><small>7</small></button>
+                    <button type="button" class="k k-t9" data-t9="8"><span>TUV</span><small>8</small></button>
+                    <button type="button" class="k k-t9" data-t9="9"><span>WXYZ</span><small>9</small></button>
+                    <button type="button" class="k k-mod" data-punc="。">。</button>
+                  </div>
+                </div>
+              </div>
+              <div class="kb-row row-4" style="margin-top:7px;">
+                <button type="button" class="k k-mod" data-act="sym">符</button>
+                <button type="button" class="k k-mod" data-act="sym">123</button>
+                <button type="button" class="k k-space" id="spaceKeyT9" data-act="space"><span class="sp-mark">九</span></button>
+                <button type="button" class="k k-mod" data-act="emoji">☺</button>
+                <button type="button" class="k k-mod k-ret" data-act="ret">↵</button>
+              </div>
             </div>
-            <div class="kb-row row-3">
-              <button type="button" class="k k-mod" data-act="shift">⇧</button>
-              <button type="button" class="k" data-k="Z">Z</button>
-              <button type="button" class="k" data-k="X">X</button>
-              <button type="button" class="k" data-k="C">C</button>
-              <button type="button" class="k" data-k="V">V</button>
-              <button type="button" class="k" data-k="B">B</button>
-              <button type="button" class="k" data-k="N">N</button>
-              <button type="button" class="k" data-k="M">M</button>
-              <button type="button" class="k k-mod k-del" data-act="del">⌫</button>
+
+            <!-- Layout 3: Emoji Panel -->
+            <div class="kb-pane" id="paneEmoji" hidden>
+              <div class="emoji-grid" id="emojiGrid">
+                <button type="button" data-emo="😀">😀</button>
+                <button type="button" data-emo="🥰">🥰</button>
+                <button type="button" data-emo="😂">😂</button>
+                <button type="button" data-emo="🥹">🥹</button>
+                <button type="button" data-emo="😎">😎</button>
+                <button type="button" data-emo="🤩">🤩</button>
+                <button type="button" data-emo="🥳">🥳</button>
+                <button type="button" data-emo="🤔">🤔</button>
+                <button type="button" data-emo="🍎">🍎</button>
+                <button type="button" data-emo="☕">☕</button>
+                <button type="button" data-emo="✨">✨</button>
+                <button type="button" data-emo="🔥">🔥</button>
+                <button type="button" data-emo="🚀">🚀</button>
+                <button type="button" data-emo="⌨️">⌨️</button>
+                <button type="button" data-emo="💎">💎</button>
+                <button type="button" data-emo="❤️">❤️</button>
+              </div>
+              <div class="kb-row row-4" style="margin-top:8px;">
+                <button type="button" class="k k-mod" data-act="closeEmoji">返回键盘</button>
+                <button type="button" class="k k-mod k-del" data-act="del">⌫</button>
+              </div>
             </div>
-            <div class="kb-row row-4">
-              <button type="button" class="k k-mod" data-act="sym">123</button>
-              <button type="button" class="k k-mod" data-act="emoji">☺</button>
-              <button type="button" class="k k-space" data-act="space"><span class="sp-mark">拼</span></button>
-              <button type="button" class="k k-mod k-ret" data-act="ret">↵</button>
+
+            <!-- Minimalist iOS 26 Chin with Globe -->
+            <div class="mini-chin">
+              <button type="button" class="chin-globe" id="chinGlobe" title="点击循环切换键盘布局">🌐</button>
+              <span class="chin-mode-pill" id="chinModePill">简体拼音 - 全键盘</span>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Acoustic 3-Tone Keycap Lab -->
+    <section id="soundlab" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">ACOUSTIC KEYCAP LAB</span>
+        <h2>点击三颗大键帽，听听苹果原味三音色</h2>
+        <p>复刻 iOS 系统音频分层设计：字母、退格、功能键拥有各自独立的共振频率与触感层次。</p>
+      </div>
+
+      <div class="soundlab-grid">
+        <button type="button" class="lab-key-card glass-card" data-lab-tone="letter">
+          <div class="giant-keycap">
+            <span>A</span>
+            <em class="keycap-glow"></em>
+          </div>
+          <div class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>普通字符键 · 清脆 Tock</h3>
+          <p>高频清透短促（~1480 Hz），连续高速输入轻盈干脆不吵耳。</p>
+        </button>
+
+        <button type="button" class="lab-key-card glass-card" data-lab-tone="del">
+          <div class="giant-keycap giant-key-del">
+            <span>⌫</span>
+            <em class="keycap-glow"></em>
+          </div>
+          <div class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>退格删除键 · 低沉闷响</h3>
+          <p>温润木质低频（~620 Hz），盲打即可凭听觉立刻分辨回删动作。</p>
+        </button>
+
+        <button type="button" class="lab-key-card glass-card" data-lab-tone="mod">
+          <div class="giant-keycap giant-key-ret">
+            <span>↵</span>
+            <em class="keycap-glow"></em>
+          </div>
+          <div class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>功能与回车键 · 短促机械音</h3>
+          <p>扎实中频确认音（~920 Hz），配合更清晰的触感震动反馈。</p>
+        </button>
       </div>
     </section>
 
@@ -267,18 +428,18 @@
       </div>
     </section>
 
-    <!-- Bento Features Section -->
+    <!-- Bento Features Section with Sculpted Keycap Badges -->
     <section id="features" class="section container">
       <div class="section-head">
         <span class="eyebrow">CRAFTSMANSHIP</span>
         <h2>不止好看，每一处手感都按苹果标准打磨</h2>
-        <p>内置独立 C/Kotlin 级内存映射词库与原生自绘键盘视图，兼顾秒开速度与细腻反馈。</p>
+        <p>内存映射词库 + 原生自绘键盘画布，兼顾毫秒级启动与细腻光学动效。</p>
       </div>
 
       <div class="bento-grid">
         <article class="bento-card bento-wide glass-card">
           <div class="bento-copy">
-            <span class="ios-badge-lg" style="background:#007AFF">✦</span>
+            <span class="keycap-badge kb-blue">✦</span>
             <h3>真 AGSL 光学折射与液态物理开关</h3>
             <p>拒绝假半透明贴图。Android 13+ 使用原生 AGSL RuntimeShader 实现真实弯月面折射、边缘 RGB 棱镜色散与果冻回弹物理——按键放大镜、地球仪菜单与设置页开关全部实时光学渲染。</p>
           </div>
@@ -288,38 +449,38 @@
         </article>
 
         <article class="bento-card glass-card">
-          <span class="ios-badge-lg" style="background:#5856D6">拼</span>
-          <h3>13.6 万离线词库 · Viterbi 整句连拼</h3>
-          <p>内存映射（mmap）秒速加载，支持全拼整句智能分词、首字母简拼、11 组模糊音、上屏高频联想与本地 SQLite 词频自学习。</p>
+          <span class="keycap-badge kb-indigo">拼</span>
+          <h3>13.6 万离线词库 · 整句连拼</h3>
+          <p>内存映射（mmap）秒速加载，支持 Viterbi 整句分词、简拼、11 组模糊音、上屏高频联想与本地 SQLite 词频自学习。</p>
         </article>
 
         <article class="bento-card glass-card">
-          <span class="ios-badge-lg" style="background:#30B0C7">九</span>
-          <h3>全拼 26 键 / 九宫格 T9 / 英文三栏</h3>
+          <span class="keycap-badge kb-cyan">九</span>
+          <h3>全拼 / 九宫格 T9 / 英文三栏</h3>
           <p>九宫格配备可滚动左侧标点与音节筛选竖栏、计算器数字盘与分类符号表；英文键盘支持三栏预测、智能缩写与拼写纠错。</p>
         </article>
 
         <article class="bento-card glass-card">
-          <span class="ios-badge-lg" style="background:#34C759">♪</span>
-          <h3>苹果三音色按键音与细腻触感</h3>
-          <p>独立区分普通键清脆 Tock、退格键低沉闷响与功能键短促机械音，搭配分级震动反馈与触控板逐格刻度感。</p>
+          <span class="keycap-badge kb-green">♪</span>
+          <h3>苹果三音色与触感震动</h3>
+          <p>独立区分字母清脆 Tock、退格低沉闷响与功能键短促机械音，搭配分级震动反馈与触控板逐格刻度感。</p>
         </article>
 
         <article class="bento-card glass-card">
-          <span class="ios-badge-lg" style="background:#FF9500">⎵</span>
-          <h3>苹果标志性手势全覆盖</h3>
-          <p>长按空格 0.3 秒进入全键盘触控板微调光标；长按地球仪切换左/右手单手模式；退格左滑一键清屏；双击空格出句号；长按字符滑选变体。</p>
+          <span class="keycap-badge kb-orange">⎵</span>
+          <h3>标志性手势全覆盖</h3>
+          <p>长按空格 0.3 秒触控板移光标；长按地球仪切换左/右手单手模式；退格左滑清屏；双击空格出句号；长按字符滑选变体。</p>
         </article>
 
         <article class="bento-card glass-card">
-          <span class="ios-badge-lg" style="background:#FF2D55">☺</span>
-          <h3>高清渐变表情与本地文本替换</h3>
+          <span class="keycap-badge kb-pink">☺</span>
+          <h3>高清渐变表情与文本替换</h3>
           <p>内置 8 大分类高清渐变表情，支持中/英/拼音实时搜索与 6 肤色长按滑选；内置 iOS 风格文本替换短码自动展开。</p>
         </article>
 
         <article class="bento-card bento-wide glass-card privacy-card">
           <div class="bento-copy">
-            <span class="ios-badge-lg" style="background:#34C759">🔒</span>
+            <span class="keycap-badge kb-green">🔒</span>
             <h3>零网络权限 · 输入隐私 100% 留在本机</h3>
             <p>安装包 <code>AndroidManifest.xml</code> 未声明 <code>INTERNET</code> 及任何网络相关权限。所有拼音解码、自学习词频、文本替换与表情搜索均完全离线运行，绝无广告、统计或云端上传。</p>
           </div>
@@ -443,7 +604,7 @@
           </div>
 
           <p class="closed-note">
-            说明：本项目以<strong>闭源免费软件</strong>形式发布，仓库仅公开使用文档、官方网站与已打包安装包，不含源代码。
+            说明：本项目以<strong>闭源免费软件</strong>形式发布，公开仓库仅提供使用文档、官方网站与已打包安装包，不含源代码。
           </p>
         </div>
 
@@ -468,7 +629,7 @@
               <span class="step-num">3</span>
               <div>
                 <strong>推荐解锁手势</strong>
-                <p>试试<strong>长按空格</strong>滑动移光标、<strong>长按地球仪</strong>切换单手键盘与九宫格、<strong>退格左滑</strong>快速清空拼音！</p>
+                <p>试试 <kbd class="inline-kbd">长按 ␣</kbd> 滑动移光标、<kbd class="inline-kbd">长按 🌐</kbd> 切换单手与九宫格、<kbd class="inline-kbd">⌫ 左滑</kbd> 快速清空拼音！</p>
               </div>
             </li>
           </ol>
@@ -522,7 +683,7 @@
         </div>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/cndichengyu/ios-keyboard" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/cndichengyu/ios-keyboard" target="_blank" rel="noopener">GitHub 发布仓库</a>
         <a href="https://github.com/cndichengyu/ios-keyboard/releases/latest" target="_blank" rel="noopener">下载安装包</a>
         <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">姊妹作品：备忘录 (Memo Notes)</a>
       </div>

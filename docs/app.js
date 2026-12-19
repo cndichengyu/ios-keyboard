@@ -32,34 +32,59 @@
       if (kind === 'del') {
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(240, now);
-        osc.frequency.exponentialRampToValueAtTime(95, now + 0.036);
+        osc.frequency.exponentialRampToValueAtTime(92, now + 0.038);
         filter.frequency.value = 620;
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
       } else if (kind === 'mod') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(140, now + 0.03);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.032);
         filter.frequency.value = 920;
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
       } else {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(190, now + 0.024);
+        osc.frequency.setValueAtTime(530, now);
+        osc.frequency.exponentialRampToValueAtTime(188, now + 0.025);
         filter.frequency.value = 1480;
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
       }
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.05);
+      osc.stop(now + 0.055);
     } catch (_) {}
   }
 
-  // 3. Interactive Liquid Glass Switches
+  // Interactive Floating Hero Keycaps & Gesture Strip
+  document.querySelectorAll('.float-key, .gesture-chip').forEach((el) => {
+    el.addEventListener('click', () => {
+      playTone(el.dataset.tone || 'letter');
+      el.classList.add('depressed');
+      setTimeout(() => el.classList.remove('depressed'), 140);
+    });
+  });
+
+  // 3. Acoustic 3-Tone Keycap Lab
+  document.querySelectorAll('.lab-key-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const tone = card.dataset.labTone || 'letter';
+      const prevSound = soundEnabled;
+      soundEnabled = true;
+      playTone(tone);
+      soundEnabled = prevSound;
+      card.classList.remove('ringing');
+      void card.offsetWidth;
+      card.classList.add('ringing');
+      clearTimeout(card._ringTimer);
+      card._ringTimer = setTimeout(() => card.classList.remove('ringing'), 460);
+    });
+  });
+
+  // 4. Interactive Liquid Glass Switches
   const miniKb = document.getElementById('miniKb');
   const swLgStyle = document.getElementById('swLgStyle');
   const swSound = document.getElementById('swSound');
@@ -68,7 +93,7 @@
   function pulseSwitch(btn) {
     btn.classList.add('glass-active');
     clearTimeout(btn._pulseTimer);
-    btn._pulseTimer = setTimeout(() => btn.classList.remove('glass-active'), 300);
+    btn._pulseTimer = setTimeout(() => btn.classList.remove('glass-active'), 320);
   }
 
   function bindSwitch(rowSelector, btn, onChange) {
@@ -83,7 +108,7 @@
       onChange(next);
     };
     btn.addEventListener('pointerdown', () => btn.classList.add('glass-active'));
-    btn.addEventListener('pointerup', () => setTimeout(() => btn.classList.remove('glass-active'), 220));
+    btn.addEventListener('pointerup', () => setTimeout(() => btn.classList.remove('glass-active'), 240));
     btn.addEventListener('pointerleave', () => btn.classList.remove('glass-active'));
     row?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -91,72 +116,191 @@
     });
   }
 
-  bindSwitch('.demo-setting-row', swLgStyle, (on) => {
-    miniKb?.classList.toggle('is-lg', on);
-  });
-  bindSwitch('.demo-setting-row', swSound, (on) => {
-    soundEnabled = on;
-  });
-  bindSwitch('.demo-setting-row', swDarkKb, (on) => {
-    miniKb?.classList.toggle('kb-dark', on);
-  });
+  bindSwitch('.demo-setting-row', swLgStyle, (on) => miniKb?.classList.toggle('is-lg', on));
+  bindSwitch('.demo-setting-row', swSound, (on) => { soundEnabled = on; });
+  bindSwitch('.demo-setting-row', swDarkKb, (on) => miniKb?.classList.toggle('kb-dark', on));
 
-  // 4. Interactive Mini iOS 26 Keyboard
+  // 5. Interactive Multi-Layout iOS 26 Keyboard + Physical Keyboard Sync + Trackpad Cursor
   const demoOutput = document.getElementById('demoOutput');
   const demoClear = document.getElementById('demoClear');
   const miniCands = document.getElementById('miniCands');
-  let bufferText = '';
+  const paneQwerty = document.getElementById('paneQwerty');
+  const paneT9 = document.getElementById('paneT9');
+  const paneEmoji = document.getElementById('paneEmoji');
+  const spaceMark = document.getElementById('spaceMark');
+  const chinModePill = document.getElementById('chinModePill');
+  const chinGlobe = document.getElementById('chinGlobe');
+  const trackpadBanner = document.getElementById('trackpadBanner');
+  const layoutSegBtns = document.querySelectorAll('.seg-btn');
+
+  let layoutMode = 'pinyin26'; // 'pinyin26' | 'pinyin9' | 'english'
+  let emojiOpen = false;
+  let chars = Array.from('苹果液态玻璃键盘，打字超丝滑！');
+  let cursor = chars.length;
   let composing = '';
+  let t9Digits = '';
 
   const MINI_DICT = {
-    ni: ['你', '拟', '尼', '泥'],
-    nihao: ['你好', '你好呀', '你好的'],
-    pingguo: ['苹果', '苹果手机', '苹果键盘'],
+    ni: ['你', '拟', '尼'],
+    nihao: ['你好', '你好呀'],
+    pingguo: ['苹果', '苹果键盘', '苹果手机'],
     shurufa: ['输入法', '输入方式'],
     yetai: ['液态', '液态玻璃'],
     yetaiboli: ['液态玻璃', '液态玻璃质感'],
     jianpan: ['键盘', '键盘手感'],
+    anzhuo: ['安卓', '安卓手机'],
+    jintian: ['今天', '今天天气'],
     haoyong: ['好用', '好用的'],
     sihua: ['丝滑', '丝滑顺手'],
+    kafei: ['咖啡', '喝杯咖啡'],
+    ganxie: ['感谢', '感谢支持'],
+    xihuan: ['喜欢', '喜欢这个'],
+    feichang: ['非常', '非常好用'],
+    shijie: ['世界', '你好世界'],
+    beiwanglu: ['备忘录'],
+    wudi: ['无敌', '无敌丝滑'],
+    zhenxiang: ['真香'],
+    bang: ['棒', '真棒'],
+    wo: ['我', '我们'],
+    zhe: ['这', '这个'],
+    na: ['那', '那个'],
+    hao: ['好', '好看', '好用'],
     ios: ['iOS', 'iOS 26', 'iOS 键盘'],
   };
 
-  const DEFAULT_CANDS = ['我', '你', '苹果', '液态玻璃', '丝滑', '真香', '好用'];
+  const T9_DICT = {
+    '6': ['你', '那', '哦'],
+    '64': ['你', '呢', '拟'],
+    '644': ['你好', '你好呀'],
+    '64426': ['你好', '你好呀'],
+    '74': ['苹', '拼', '起'],
+    '746': ['苹果', '拼音'],
+    '7464486': ['苹果', '苹果键盘'],
+    '93': ['液', '也', '在'],
+    '93824': ['液态', '液态玻璃'],
+    '54': ['键', '今', '就'],
+    '5426726': ['键盘'],
+    '42': ['好', '哈', '还'],
+    '426': ['好用', '好看'],
+  };
+
+  const EN_DICT = ['Hello', 'iPhone', 'Liquid', 'Glass', 'Keyboard', 'Android', 'Awesome', 'Smooth', "I'm", 'The'];
+  const DEFAULT_CN = ['我', '你', '苹果', '液态玻璃', '丝滑', '真香', '好用'];
+
+  function updateKeyLabels() {
+    paneQwerty?.querySelectorAll('.k[data-k]').forEach((b) => {
+      const ch = b.dataset.k;
+      b.textContent = layoutMode === 'english' ? ch.toLowerCase() : ch;
+    });
+    if (spaceMark) spaceMark.textContent = layoutMode === 'english' ? 'EN' : '拼';
+    if (chinModePill) {
+      chinModePill.textContent =
+        layoutMode === 'pinyin26' ? '简体拼音 - 全键盘' :
+        layoutMode === 'pinyin9' ? '简体拼音 - 九宫格' : 'English (US)';
+    }
+    layoutSegBtns.forEach((b) => b.classList.toggle('active', b.dataset.layout === layoutMode));
+    if (paneQwerty) paneQwerty.hidden = emojiOpen || layoutMode === 'pinyin9';
+    if (paneT9) paneT9.hidden = emojiOpen || layoutMode !== 'pinyin9';
+    if (paneEmoji) paneEmoji.hidden = !emojiOpen;
+  }
+
+  function switchLayout(next) {
+    commitComposing();
+    layoutMode = next;
+    emojiOpen = false;
+    miniKb?.setAttribute('data-mode', next);
+    updateKeyLabels();
+    renderOutput();
+  }
+
+  layoutSegBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      playTone('mod');
+      switchLayout(b.dataset.layout);
+    });
+  });
+
+  chinGlobe?.addEventListener('click', () => {
+    playTone('mod');
+    const order = ['pinyin26', 'pinyin9', 'english'];
+    switchLayout(order[(order.indexOf(layoutMode) + 1) % order.length]);
+  });
+
+  function insertAtCursor(str) {
+    const arr = Array.from(str);
+    chars.splice(cursor, 0, ...arr);
+    cursor += arr.length;
+  }
+
+  function deleteBeforeCursor() {
+    if (cursor > 0) {
+      chars.splice(cursor - 1, 1);
+      cursor -= 1;
+    }
+  }
+
+  function getCurrentCandidates() {
+    if (layoutMode === 'english') {
+      if (!composing) return ['I', 'The', "I'm"];
+      const low = composing.toLowerCase();
+      const hits = EN_DICT.filter((w) => w.toLowerCase().startsWith(low));
+      return [composing, ...(hits.length ? hits : ['Liquid', 'Glass'])].slice(0, 3);
+    }
+    if (layoutMode === 'pinyin9') {
+      if (!t9Digits) return DEFAULT_CN;
+      if (T9_DICT[t9Digits]) return [...T9_DICT[t9Digits], t9Digits];
+      const hits = Object.entries(T9_DICT)
+        .filter(([k]) => k.startsWith(t9Digits))
+        .flatMap(([, v]) => v);
+      return hits.length ? [...new Set(hits), t9Digits] : ['你好', '苹果', '液态玻璃', t9Digits];
+    }
+    if (!composing) return DEFAULT_CN;
+    const low = composing.toLowerCase();
+    if (MINI_DICT[low]) return [...MINI_DICT[low], low];
+    const hits = Object.entries(MINI_DICT)
+      .filter(([k]) => k.startsWith(low))
+      .flatMap(([, v]) => v);
+    return hits.length ? [...new Set(hits), low] : [low, '苹果', '液态玻璃'];
+  }
+
+  function commitComposing() {
+    if (layoutMode === 'pinyin9' && t9Digits) {
+      const cands = getCurrentCandidates();
+      insertAtCursor(cands[0] || t9Digits);
+      t9Digits = '';
+    } else if (composing) {
+      const cands = getCurrentCandidates();
+      insertAtCursor(cands[0] || composing);
+      composing = '';
+    }
+  }
 
   function renderOutput() {
     if (!demoOutput) return;
-    if (!bufferText && !composing) {
-      demoOutput.innerHTML = '<span class="pg-placeholder">点击下方键帽试打，听听清脆的苹果三音色按键音…</span>';
+    const activeComp = layoutMode === 'pinyin9' ? t9Digits : composing;
+    if (!chars.length && !activeComp) {
+      demoOutput.innerHTML = '<span class="pg-placeholder">点下方键帽或直接敲电脑键盘试打（如输入 pingguo / nihao）…</span>';
     } else {
       demoOutput.innerHTML = '';
-      if (bufferText) {
-        demoOutput.appendChild(document.createTextNode(bufferText));
-      }
-      if (composing) {
+      const before = chars.slice(0, cursor).join('');
+      const after = chars.slice(cursor).join('');
+      if (before) demoOutput.appendChild(document.createTextNode(before));
+      if (activeComp) {
         const span = document.createElement('span');
         span.style.textDecoration = 'underline';
         span.style.color = 'var(--blue)';
-        span.textContent = composing;
+        span.textContent = activeComp;
         demoOutput.appendChild(span);
       }
+      const caret = document.createElement('span');
+      caret.className = 'pg-caret';
+      demoOutput.appendChild(caret);
+      if (after) demoOutput.appendChild(document.createTextNode(after));
     }
-    renderCands();
-  }
 
-  function renderCands() {
     if (!miniCands) return;
-    let list = DEFAULT_CANDS;
-    if (composing) {
-      const low = composing.toLowerCase();
-      if (MINI_DICT[low]) {
-        list = [...MINI_DICT[low], low];
-      } else {
-        const prefixMatches = Object.entries(MINI_DICT)
-          .filter(([k]) => k.startsWith(low))
-          .flatMap(([, v]) => v);
-        list = prefixMatches.length ? [...new Set(prefixMatches), low] : [low, '苹果', '液态玻璃'];
-      }
-    }
+    const list = getCurrentCandidates();
+    miniCands.classList.toggle('en-bar', layoutMode === 'english');
     miniCands.innerHTML = list
       .slice(0, 7)
       .map((w) => `<button type="button" data-word="${w}">${w}</button>`)
@@ -167,35 +311,132 @@
     const btn = e.target.closest('button[data-word]');
     if (!btn) return;
     playTone('letter');
-    bufferText += btn.dataset.word;
+    insertAtCursor(btn.dataset.word + (layoutMode === 'english' ? ' ' : ''));
     composing = '';
+    t9Digits = '';
     renderOutput();
   });
 
   demoClear?.addEventListener('click', () => {
     playTone('del');
-    bufferText = '';
+    chars = [];
+    cursor = 0;
     composing = '';
+    t9Digits = '';
     renderOutput();
   });
 
   function showLens(keyBtn, label) {
-    if (!label) return;
+    if (!keyBtn || !label) return;
     const old = keyBtn.querySelector('.k-lens');
     if (old) old.remove();
     const lens = document.createElement('span');
     lens.className = 'k-lens';
     lens.textContent = label;
     keyBtn.appendChild(lens);
-    setTimeout(() => lens.remove(), 170);
+    setTimeout(() => lens.remove(), 175);
   }
 
+  function triggerVirtualKey(btn) {
+    const k = btn.dataset.k;
+    const t9 = btn.dataset.t9;
+    const punc = btn.dataset.punc;
+    const act = btn.dataset.act;
+    if (k) {
+      composing += layoutMode === 'english' ? k.toLowerCase() : k.toLowerCase();
+    } else if (t9) {
+      if (t9 === '1') t9Digits += "'";
+      else t9Digits += t9;
+    } else if (punc) {
+      commitComposing();
+      insertAtCursor(punc);
+    } else if (act === 'del') {
+      if (layoutMode === 'pinyin9' && t9Digits) t9Digits = t9Digits.slice(0, -1);
+      else if (composing) composing = composing.slice(0, -1);
+      else deleteBeforeCursor();
+    } else if (act === 'space') {
+      if ((layoutMode === 'pinyin9' && t9Digits) || composing) {
+        commitComposing();
+        if (layoutMode === 'english') insertAtCursor(' ');
+      } else {
+        insertAtCursor(' ');
+      }
+    } else if (act === 'emoji') {
+      emojiOpen = !emojiOpen;
+      updateKeyLabels();
+    } else if (act === 'closeEmoji') {
+      emojiOpen = false;
+      updateKeyLabels();
+    } else if (act === 'ret') {
+      if ((layoutMode === 'pinyin9' && t9Digits) || composing) {
+        insertAtCursor(layoutMode === 'pinyin9' ? t9Digits : composing);
+        composing = '';
+        t9Digits = '';
+      } else {
+        insertAtCursor(' ');
+      }
+    } else if (act === 'sym') {
+      commitComposing();
+      insertAtCursor('2026');
+    }
+    renderOutput();
+  }
+
+  // Spacebar Long-Press Trackpad Cursor Controller
+  let trackpadTimer = null;
+  let trackpadActive = false;
+  let trackpadStartX = 0;
+  let trackpadStartCursor = 0;
+
+  function startTrackpadHold(e) {
+    clearTimeout(trackpadTimer);
+    trackpadActive = false;
+    trackpadStartX = e.clientX;
+    trackpadStartCursor = cursor;
+    trackpadTimer = setTimeout(() => {
+      trackpadActive = true;
+      miniKb?.classList.add('trackpad-on');
+      if (trackpadBanner) trackpadBanner.hidden = false;
+      playTone('mod');
+    }, 310);
+  }
+
+  function moveTrackpad(e) {
+    if (!trackpadActive) return;
+    const dx = e.clientX - trackpadStartX;
+    const step = Math.round(dx / 18);
+    const nextCursor = Math.max(0, Math.min(chars.length, trackpadStartCursor + step));
+    if (nextCursor !== cursor) {
+      cursor = nextCursor;
+      playTone('letter');
+      renderOutput();
+    }
+  }
+
+  function endTrackpad() {
+    clearTimeout(trackpadTimer);
+    if (trackpadActive) {
+      trackpadActive = false;
+      miniKb?.classList.remove('trackpad-on');
+      if (trackpadBanner) trackpadBanner.hidden = true;
+      return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('pointermove', moveTrackpad);
+  document.addEventListener('pointerup', () => endTrackpad());
+
   miniKb?.querySelectorAll('.k').forEach((btn) => {
-    btn.addEventListener('pointerdown', () => {
+    const isSpace = btn.dataset.act === 'space';
+    btn.addEventListener('pointerdown', (e) => {
       btn.classList.add('pressed');
+      if (isSpace) startTrackpadHold(e);
       if (btn.dataset.k) {
         playTone('letter');
-        showLens(btn, btn.dataset.k);
+        showLens(btn, layoutMode === 'english' ? btn.dataset.k.toLowerCase() : btn.dataset.k);
+      } else if (btn.dataset.t9 || btn.dataset.punc) {
+        playTone('letter');
       } else if (btn.dataset.act === 'del') {
         playTone('del');
       } else {
@@ -206,38 +447,76 @@
     btn.addEventListener('pointerup', release);
     btn.addEventListener('pointerleave', release);
     btn.addEventListener('click', () => {
-      const k = btn.dataset.k;
-      const act = btn.dataset.act;
-      if (k) {
-        composing += k.toLowerCase();
-      } else if (act === 'del') {
-        if (composing) composing = composing.slice(0, -1);
-        else bufferText = Array.from(bufferText).slice(0, -1).join('');
-      } else if (act === 'space') {
-        if (composing) {
-          const first = miniCands?.querySelector('button[data-word]');
-          bufferText += first ? first.dataset.word : composing;
-          composing = '';
-        } else {
-          bufferText += ' ';
-        }
-      } else if (act === 'emoji') {
-        bufferText += ['😀', '✨', '🍎', '☕', '🚀'][Math.floor(Math.random() * 5)];
-      } else if (act === 'ret') {
-        if (composing) {
-          bufferText += composing;
-          composing = '';
-        } else {
-          bufferText += ' ';
-        }
-      } else if (act === 'sym') {
-        bufferText += '123';
+      if (isSpace && trackpadActive) return;
+      if (isSpace) {
+        const wasTp = endTrackpad();
+        if (wasTp) return;
       }
-      renderOutput();
+      triggerVirtualKey(btn);
     });
   });
 
-  // 5. Before / After Style Comparison Slider
+  document.getElementById('emojiGrid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-emo]');
+    if (!btn) return;
+    playTone('letter');
+    commitComposing();
+    insertAtCursor(btn.dataset.emo);
+    renderOutput();
+  });
+
+  // Real Physical Computer Keyboard Sync!
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (!document.getElementById('lightbox')?.hidden) return;
+
+    const kUpper = e.key.toUpperCase();
+    let btn = null;
+    if (/^[A-Z]$/.test(kUpper) && !emojiOpen && layoutMode !== 'pinyin9') {
+      btn = paneQwerty?.querySelector(`.k[data-k="${kUpper}"]`);
+      if (btn) {
+        e.preventDefault();
+        playTone('letter');
+        btn.classList.add('pressed');
+        showLens(btn, layoutMode === 'english' ? kUpper.toLowerCase() : kUpper);
+        setTimeout(() => btn.classList.remove('pressed'), 130);
+        triggerVirtualKey(btn);
+      }
+    } else if (e.key === 'Backspace') {
+      btn = miniKb?.querySelector('.k-del');
+      if (btn) {
+        e.preventDefault();
+        playTone('del');
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 130);
+        triggerVirtualKey(btn);
+      }
+    } else if (e.key === ' ' && (composing || t9Digits || document.activeElement === demoOutput)) {
+      btn = document.getElementById('spaceKey');
+      if (btn) {
+        e.preventDefault();
+        playTone('mod');
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 130);
+        triggerVirtualKey(btn);
+      }
+    } else if (e.key === 'Enter' && (composing || t9Digits || document.activeElement === demoOutput)) {
+      btn = miniKb?.querySelector('.k-ret');
+      if (btn) {
+        e.preventDefault();
+        playTone('mod');
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 130);
+        triggerVirtualKey(btn);
+      }
+    }
+  });
+
+  updateKeyLabels();
+  renderOutput();
+
+  // 6. Before / After Style Comparison Slider
   const compareRange = document.getElementById('compareRange');
   const compareOverlay = document.getElementById('compareOverlay');
   const compareDivider = document.getElementById('compareDivider');
@@ -250,7 +529,7 @@
   compareRange?.addEventListener('input', (e) => updateCompare(e.target.value));
   updateCompare(compareRange?.value || 56);
 
-  // 6. Gallery Filter + Fullscreen Lightbox
+  // 7. Gallery Filter + Fullscreen Lightbox
   const filterTabs = document.querySelectorAll('.filter-tab');
   const shotCards = Array.from(document.querySelectorAll('.shot-card'));
   filterTabs.forEach((tab) => {
@@ -299,9 +578,7 @@
   document.getElementById('lbClose')?.addEventListener('click', closeLb);
   document.getElementById('lbPrev')?.addEventListener('click', () => openLb(lbIndex - 1));
   document.getElementById('lbNext')?.addEventListener('click', () => openLb(lbIndex + 1));
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLb();
-  });
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLb(); });
   document.addEventListener('keydown', (e) => {
     if (lightbox?.hidden) return;
     if (e.key === 'Escape') closeLb();
@@ -309,7 +586,7 @@
     if (e.key === 'ArrowRight') openLb(lbIndex + 1);
   });
 
-  // 7. SHA-256 Copy Button
+  // 8. SHA-256 Copy Button
   const copySha = document.getElementById('copySha');
   const shaCode = document.getElementById('shaCode');
   copySha?.addEventListener('click', async () => {
@@ -322,7 +599,7 @@
     }
   });
 
-  // 8. Coffee Pay Switcher (WeChat / Alipay)
+  // 9. Coffee Pay Switcher (WeChat / Alipay)
   const payTabs = document.querySelectorAll('.pay-tab');
   const qrStage = document.getElementById('qrStage');
   const qrImg = document.getElementById('qrImg');

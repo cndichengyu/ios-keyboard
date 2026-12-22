@@ -13,7 +13,7 @@
 [![Privacy](https://img.shields.io/badge/Input-100%25%20离线引擎-5856D6?style=flat-square)](#隐私与离线说明)
 [![Distribution](https://img.shields.io/badge/Distribution-免费闭源发布-FF9500?style=flat-square)](#版权与发布说明)
 
-**[🌐 访问官方主页（含网页键盘试玩）](https://cndichengyu.github.io/ios-keyboard/)** · **[⬇️ 直接下载最新 APK (v1.3.0)](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.3.0-release.apk)** · **[☕ 请开发者喝杯咖啡](#请开发者喝杯咖啡吧)**
+**[🌐 访问官方主页（含网页键盘试玩与多节点高速下载）](https://cndichengyu.github.io/ios-keyboard/)** · **[⚡ 国内高速下载 APK (v1.3.1)](https://gh-proxy.org/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk)** · **[☕ 请开发者喝杯咖啡](#请开发者喝杯咖啡吧)**
 
 </div>
 
@@ -34,11 +34,12 @@
 
 前往 [**Releases 最新版本**](https://github.com/cndichengyu/ios-keyboard/releases/latest) 或直接点击下载：
 
-- **安装包**：[`iOS-Keyboard-v1.3.0-release.apk`](https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.3.0-release.apk)（约 `44 MB`）
+- **国内高速下载**：[`iOS-Keyboard-v1.3.1-release.apk`](https://gh-proxy.org/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk)（约 `44 MB`）
+- **GitHub 官方直链**：[`iOS-Keyboard-v1.3.1-release.apk`](https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk)
 - **系统要求**：Android 8.0（API 26）及以上（Android 12+ 开启原生硬件跨窗口模糊，Android 13+ 开启原生 AGSL 光学折射着色器）
 - **SHA-256 校验**：
   ```text
-  e0f79722d799cef370418df28683c5b39db767675f5f7862fc595d0d831e8bbc
+  285b02f63ec5cc015aff0e43e4221dd5fd5688dd6064d8ea51da8cd9c87598e6
   ```
 
 ### 快速开启步骤
@@ -86,9 +87,9 @@
   - 词库扩容 3.14 倍至 **428,544 条离线中文词条**（`350,465` 拼音索引、`85,062` 简拼索引、`18,000` 组自然口语联想 + `21,292` 英文词典），覆盖成语、古诗词、地名、科技/专业词汇与日常高频表达，内存映射（`mmap`）秒开不卡顿。
   - 支持 Viterbi 整句连拼、首字母简拼、11 组模糊拼音、**三层拼音错拼纠错**（邻键误触、相邻换位、漏敲/误双击自动修复）与本地 SQLite 动态词频学习。
   - 完整支持 **简体拼音 26 键**、**简体拼音九宫格 T9**（含左侧标点/音节筛选竖栏、计算器数字盘、分类符号表）、**English (US)** 三栏预测与拼写纠错。
-- **顶部虚影修复 & 软件内检测更新（v1.3.0 新增）**
+- **国内多线路高速更新 & 顶部虚影修复（v1.3.1 升级）**
+  - 设置页 **「检查软件更新」** 全面接入 5 路国内高速镜像节点：自动并发测速优选最快节点，采用 **4 线程 HTTP Range 分片满速下载** + 实时网速与线路延迟展示 + PK/SHA-256 完整性校验与一键拉起系统安装器。
   - 彻底修复 Android 12+ 跨窗背景模糊在键盘上方（如微信输入框底部）产生透明虚影横栏的问题，顶部 34dp 液态玻璃弧线精准贴合、零模糊溢出。
-  - 设置页新增 **「检查软件更新」**（支持打开设置静默自动检测与手动立即检测），可查看更新日志、在软件内流式下载安装包、自动校验 SHA-256 并一键拉起系统安装器（同时支持浏览器下载回退）。
 - **实时连续调高 & 全套进阶设置（v1.2.0 新增）**
   - 新增苹果 iOS 26 液态玻璃连续滑块：支持在展开键盘时**边拖动边实时预览** **键盘高度（76%–136%）**、**底部抬高间距（0–48dp）**、**键帽字符大小（85%–125%）**、**长按触发延时（200–500ms）**、**按键音量**与**震动强度**。
   - 全面扩充进阶选项：候选栏三档字号、智能错拼纠错开关、上屏词语联想开关、空格触控板开关与三档灵敏度、退格左滑清屏开关、英文选词自动空格、回车键直出拼音/上屏首选切换、默认语音听写语言及一键恢复全部默认设置。
@@ -123,9 +124,12 @@
 
 ---
 
-## 姊妹作品
+## 同系列作品
 
-- [**备忘录 · Memo Notes**](https://cndichengyu.github.io/memo-notes/) — 同样追求极致苹果原味手感的安卓原生富文本备忘录（[GitHub](https://github.com/cndichengyu/memo-notes)）
+- [**地图 · Atlas Maps**](https://cndichengyu.github.io/atlas-maps/) — 原生运行在 Android 的 iOS 26 液态玻璃苹果地图（高德 Retina 图层、58 城地铁、端侧真人语音）
+- [**备忘录 · Memo Notes**](https://cndichengyu.github.io/memo-notes/) — 追求极致苹果原味手感的安卓原生富文本备忘录
+- [**图书 · Folio Books**](https://cndichengyu.github.io/folio-books/) — 苹果风格安卓原生阅读器
+- [**天气 · Atmos Weather**](https://cndichengyu.github.io/atmos-weather/) — 苹果风格安卓原生动态天气应用
 
 ---
 

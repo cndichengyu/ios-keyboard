@@ -586,7 +586,101 @@
     if (e.key === 'ArrowRight') openLb(lbIndex + 1);
   });
 
-  // 8. Coffee Pay Switcher (WeChat / Alipay)
+  // 8. High-Speed Domestic Mirror Dropdown & Auto-Speed Probe (matching Atlas Maps)
+  const mirrorDropdown = document.getElementById('mirror-dropdown');
+  const mirrorToggle = document.getElementById('mirror-toggle');
+  if (mirrorDropdown && mirrorToggle) {
+    mirrorToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mirrorDropdown.classList.toggle('open');
+      mirrorToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!mirrorDropdown.contains(e.target)) {
+        mirrorDropdown.classList.remove('open');
+        mirrorToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  const mirrorItems = Array.from(document.querySelectorAll('.mirror-item'));
+  const mirrorChips = Array.from(document.querySelectorAll('.dl-mirror-chip'));
+  const primaryLinks = document.querySelectorAll('.js-dl-primary');
+  const mirrorStatusSpan = document.querySelector('#mirror-status span');
+  const mirrorBtnLabel = document.getElementById('mirror-btn-label');
+  const dlMirrorNote = document.getElementById('dl-mirror-note');
+
+  const MIRROR_PROBES = [
+    { idx: 0, name: '高速线路 1', ping: 'https://gh-proxy.org/' },
+    { idx: 1, name: '高速线路 2', ping: 'https://gh-proxy.com/' },
+    { idx: 2, name: '高速线路 3', ping: 'https://gh.ddlc.top/' },
+    { idx: 3, name: '高速线路 4', ping: 'https://git.yylx.win/' },
+    { idx: 4, name: '高速线路 5', ping: 'https://hk.gh-proxy.org/' },
+  ];
+
+  function pickMirror(idx, statusMsg, shortName) {
+    const item = mirrorItems[idx];
+    if (!item) return;
+    mirrorItems.forEach((l) => l.classList.remove('active'));
+    item.classList.add('active');
+    mirrorChips.forEach((c) => c.classList.toggle('active', Number(c.dataset.mirrorChip) === idx));
+    const url = item.getAttribute('href');
+    if (url) primaryLinks.forEach((a) => a.setAttribute('href', url));
+    if (mirrorStatusSpan && statusMsg) mirrorStatusSpan.textContent = statusMsg;
+    if (mirrorBtnLabel && shortName) mirrorBtnLabel.textContent = shortName;
+    if (dlMirrorNote && shortName) dlMirrorNote.textContent = `当前主链：${shortName}`;
+  }
+
+  mirrorItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const idx = Number(item.dataset.mirror);
+      const label = item.querySelector('span')?.textContent || '高速线路';
+      const ms = item.querySelector('.ms-val')?.textContent || '';
+      const suffix = ms && ms !== '测速中' ? ` (${ms})` : '';
+      pickMirror(idx, `已切换节点：${label}${suffix} · 44.2 MB · 零广告免登录`, label);
+      mirrorDropdown?.classList.remove('open');
+      mirrorToggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  mirrorChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const idx = Number(chip.dataset.mirrorChip);
+      const label = chip.querySelector('span')?.textContent || '高速线路';
+      const ms = chip.querySelector('.ms-val')?.textContent || '';
+      const suffix = ms && ms !== '测速中' ? ` (${ms})` : '';
+      pickMirror(idx, `已切换节点：${label}${suffix} · 44.2 MB · 零广告免登录`, label);
+    });
+  });
+
+  let pickedFastest = false;
+  MIRROR_PROBES.forEach((m) => {
+    const t0 = performance.now();
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 3200);
+    fetch(m.ping, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+      .then(() => {
+        clearTimeout(tm);
+        const ms = Math.max(12, Math.round(performance.now() - t0));
+        const itemMs = mirrorItems[m.idx]?.querySelector('.ms-val');
+        const chipMs = mirrorChips[m.idx]?.querySelector('.ms-val');
+        if (itemMs) itemMs.textContent = `${ms}ms`;
+        if (chipMs) chipMs.textContent = `${ms}ms`;
+        if (!pickedFastest) {
+          pickedFastest = true;
+          pickMirror(m.idx, `已优选最快国内节点：${m.name} (${ms}ms) · 44.2 MB · 零广告免登录`, m.name);
+        }
+      })
+      .catch(() => {
+        clearTimeout(tm);
+        const itemMs = mirrorItems[m.idx]?.querySelector('.ms-val');
+        const chipMs = mirrorChips[m.idx]?.querySelector('.ms-val');
+        if (itemMs && itemMs.textContent === '测速中') itemMs.textContent = '超时';
+        if (chipMs && chipMs.textContent === '测速中') chipMs.textContent = '超时';
+      });
+  });
+
+  // 9. Coffee Pay Switcher (WeChat / Alipay)
   const payTabs = document.querySelectorAll('.pay-tab');
   const qrStage = document.getElementById('qrStage');
   const qrImg = document.getElementById('qrImg');

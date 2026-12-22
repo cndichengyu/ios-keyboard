@@ -1,11 +1,18 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3.0",
-  "title": "iOS 键盘 v1.3.0 — 修复顶部模糊虚影栏 & 新增软件内检测更新",
-  "changelog": "• 修复 Android 12+ 跨窗背景模糊在键盘上方产生透明虚影横栏的问题，彻底还原干净贴合的 34dp 液态玻璃顶部弧线\n• 新增软件内「检查软件更新」功能：支持打开设置自动/手动检测最新版、查看更新日志、软件内进度条下载、SHA-256 校验与一键拉起系统安装\n• 内置 42.8 万超大离线中文词库与 2.1 万英文词典，输入法核心持续 100% 本机离线运行",
-  "apkUrl": "https://github.com/cndichengyu/ios-keyboard/releases/latest/download/iOS-Keyboard-v1.3.0-release.apk",
+  "versionCode": 5,
+  "versionName": "1.3.1",
+  "title": "iOS 键盘 v1.3.1 — 国内多线路高速更新 & 官网高速下载",
+  "changelog": "• 软件内更新全面接入国内多节点高速加速：并发测速自动优选最快线路，并支持 4 线程 HTTP Range 分片满速下载与实时网速显示，线路异常无缝自动切换\n• 官网同步上线与地图一致的国内高速下载节点测速切换菜单，并完善「同系列」直达链接（备忘录 · 图书 · 地图 · 天气）\n• 持续保留 42.8 万超大离线中文词库与 2.1 万英文词典，输入法本体 100% 本地离线运行",
+  "apkUrl": "https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk",
   "apkSizeBytes": 46345032,
-  "sha256": "e0f79722d799cef370418df28683c5b39db767675f5f7862fc595d0d831e8bbc",
-  "releasePageUrl": "https://github.com/cndichengyu/ios-keyboard/releases/tag/v1.3.0",
-  "publishedAt": "2026-12-19"
+  "sha256": "285b02f63ec5cc015aff0e43e4221dd5fd5688dd6064d8ea51da8cd9c87598e6",
+  "releasePageUrl": "https://github.com/cndichengyu/ios-keyboard/releases/tag/v1.3.1",
+  "publishedAt": "2026-12-22",
+  "mirrors": [
+    "https://gh-proxy.org/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/ios-keyboard/releases/download/v1.3.1/iOS-Keyboard-v1.3.1-release.apk"
+  ]
 }

@@ -391,11 +391,99 @@ button { font-family: inherit; cursor: pointer; }
 .hero-sub strong { color: var(--text); font-weight: 600; }
 
 .hero-cta {
+  position: relative;
+  z-index: 30;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
+}
+
+/* High-Speed Mirror Dropdown (matching Atlas Maps) */
+.mirror-dropdown { position: relative; }
+.btn-mirror-trigger { padding: 0 20px; }
+
+.mirror-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px) scale(0.98);
+  width: 256px;
+  padding: 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.16);
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 50;
+}
+
+[data-theme="dark"] .mirror-menu {
+  background: rgba(26, 28, 37, 0.96);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
+}
+
+.mirror-dropdown.open .mirror-menu {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.mirror-menu-title {
+  padding: 6px 10px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sec);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+}
+
+.mirror-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 11px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.mirror-item:hover { background: rgba(128, 128, 140, 0.12); }
+.mirror-item.active {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.ms-val {
+  font-style: normal;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--text-sec);
+}
+.mirror-item.active .ms-val,
+.dl-mirror-chip.active .ms-val { color: var(--blue); }
+
+.hero-status {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.8px;
+  color: var(--text-sec);
+  font-variant-numeric: tabular-nums;
 }
 
 .btn-primary, .btn-glass, .btn-coffee {
@@ -1389,6 +1477,60 @@ button { font-family: inherit; cursor: pointer; }
 .dl-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .btn-full { width: 100%; }
 
+.dl-mirrors {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dl-mirrors-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-sec);
+  margin-bottom: 10px;
+}
+
+.dl-mirror-note {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.dl-mirror-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dl-mirror-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(128, 128, 140, 0.09);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.dl-mirror-chip:hover {
+  background: rgba(0, 122, 255, 0.1);
+  border-color: rgba(0, 122, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.dl-mirror-chip.active {
+  background: rgba(0, 122, 255, 0.13);
+  border-color: rgba(0, 122, 255, 0.36);
+  color: var(--blue);
+  font-weight: 600;
+}
+
 .sha-box {
   padding: 13px 15px;
   border-radius: 14px;
@@ -1541,37 +1683,77 @@ button { font-family: inherit; cursor: pointer; }
 .btn-save-qr.alipay { background: var(--alipay); }
 .btn-save-qr:hover { opacity: 0.92; transform: translateY(-1px); }
 
-/* Footer */
+/* Footer (with 同系列 links matching Atlas Maps) */
 .site-footer {
   margin-top: 76px;
-  padding: 36px 0 48px;
+  padding: 32px 0 46px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 16px;
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--text-sec);
+}
+
+.footer-left, .footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-mini-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.footer-left strong { color: var(--text); font-weight: 700; }
+.footer-left a { color: var(--text-sec); transition: color 0.16s ease; }
+.footer-left a:hover { color: var(--blue); }
+.footer-left .sep { opacity: 0.45; }
+
+.footer-right .muted {
+  color: var(--text-sec);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.footer-right a {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(128, 128, 140, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.footer-right a:hover {
+  background: rgba(0, 122, 255, 0.12);
+  border-color: rgba(0, 122, 255, 0.3);
+  color: var(--blue);
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-sec);
   text-align: center;
 }
-
-.footer-brand { display: inline-flex; align-items: center; gap: 12px; text-align: left; }
-.footer-brand img { width: 40px; height: 40px; border-radius: 10px; }
-.footer-brand strong { display: block; font-size: 16px; }
-.footer-brand span { font-size: 13px; color: var(--text-sec); }
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  font-size: 14px;
-  color: var(--blue);
-  font-weight: 500;
-}
-
-.footer-copy { margin: 0; font-size: 12.5px; color: var(--text-sec); }
 
 /* Lightbox */
 .lightbox {
